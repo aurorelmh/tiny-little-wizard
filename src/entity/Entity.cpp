@@ -11,8 +11,6 @@ Entity::Entity(const Vector2<float>& position, const Vector2<float>& size, const
 
 Entity::~Entity(){}
 
-
-
 const Vector2<float>& Entity::getPosition(){
     return m_position;
 }
