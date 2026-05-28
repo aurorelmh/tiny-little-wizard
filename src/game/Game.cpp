@@ -6,49 +6,70 @@
 
 Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::PLAY) {
     initGame(width, height);
-    loadGame("assets/maps/map.txt");
+    loadGame();
 }
 
-Game::~Game() {
+Game::~Game()
+{
 }
 
-void Game::run() {
+void Game::run()
+{
 	gameLoop();
 	endGame();
 }
 
 void Game::initGame(unsigned int width, unsigned int height) {
+
     // 1 - Initialization of SDL
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
 		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
 		exit(3);
 	}
+
     Renderer::initialize(width, height);
+
     //Load Texture
     Theme::loadTextureMap();
+
 	//Load Hero
 	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
+
+	m_barre = TextureManager::getInstance()->loadTexture("assets/player/barre.png", "Barre");
+    m_vie = TextureManager::getInstance()->loadTexture("assets/player/rouge.png", "Vie");
+	m_mana = TextureManager::getInstance()->loadTexture("assets/player/bleu.png", "Mana");
 
 }
 
 void Game::loadGame(const std::string & filename){
-    m_map = std::make_shared<Map>(filename);
+    if (m_map != nullptr) {
+        m_map->loadMap(filename);
+    } else {
+        m_map = std::make_shared<Map>(filename);
+    }
 }
 
 void Game::loadHero(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity) {
 	m_hero = std::shared_ptr<Hero>(new Hero(position, size, filename, nameEntity));
 }
 
-void Game::gameLoop() {
+void Game::gameLoop()
+{
+
 	//// The main event loop
-	while (m_gameState != GameState::EXIT) {
+	while (m_gameState != GameState::EXIT)
+	{
 		Timer::getInstance().start();
+
 		// 1 - We handle events 
 		handleEvent();
+
 		// 2 - We update the simulation
 		update();
+		
 		// 3 - We render the scene
 		render();
+
 		//4 - We limit the frame rate
 		Uint64 frameTime = Timer::getInstance().getTicks();
 		if(TICKS_PER_FRAME > frameTime) {
@@ -58,8 +79,10 @@ void Game::gameLoop() {
 	}
 }
 
-void Game::handleEvent() {
+void Game::handleEvent()
+{
 	SDL_Event event;
+	
 	while (SDL_PollEvent(&event)) {
 		switch (event.type)
 		{
@@ -74,9 +97,10 @@ void Game::handleEvent() {
 				std::cout << "Exit signal detected" << ::std::endl;
 				m_gameState = GameState::EXIT;
 				break;
-			case SDLK_RETURN:
-				std::cout << "Enter" << ::std::endl;
+			case SDLK_RETURN: 
+				loadGame("assets/maps/map.txt");
 				break;
+                
 			case SDLK_RIGHT:
 				std::cout << "Right down" << ::std::endl;
 				m_hero->setRightPressed(true);
@@ -92,6 +116,9 @@ void Game::handleEvent() {
 			case SDLK_DOWN:
 				std::cout << "Down down" << ::std::endl;
 				m_hero->setDownPressed(true);
+				break;
+			case 's' :
+				loadGame("assets/maps/map2.txt");
 				break;
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
@@ -176,7 +203,8 @@ void Game::handleEvent() {
 
 }
 
-void Game::update() {
+void Game::update()
+{
 	Timer::getInstance().update();
 	m_hero->update();
 	for (auto& projectile : m_projectiles) {
@@ -192,9 +220,13 @@ void Game::update() {
             }),
         m_projectiles.end()
     );
+	if (!m_hero->isAlive())  {
+		m_gameState = GameState::DEAD;
+	}
 }
 
-void Game::render() {
+void Game::render()
+{
 	m_map->drawMap();
 	m_hero->render();
 	for (auto& projectile : m_projectiles) {
@@ -203,12 +235,44 @@ void Game::render() {
 	for (auto& entity : m_entities) {
 		entity->render();
 	}
+	updateScore();
+	updateLife();
+	updateMana();
 	Renderer::getInstance()->render();
 }
 
-void Game::endGame() {
+void Game::endGame()
+{
 	std::cout << "Shutting down renderer..." << std::endl;
 	Renderer::finalize();
 	std::cout << "Shutting down SDL" << std::endl;
 	SDL_Quit();
+}
+
+void Game::updateScore() {
+	std::string score = "SCORE : "+std::to_string(m_hero->getScore());
+	Renderer::getInstance()->drawString(score, Vector2<float>(JeuESIR::screenWidth/20, JeuESIR::screenHeight/20), Renderer::getInstance()->font(), {0, 0, 0, 255}, 10);
+}
+
+void Game::updateLife() {
+
+    float tauxLife = (float) m_hero->getPV()/ (float) m_hero->getPVMax();
+    float pourcentage = tauxLife*100;
+	int pourcentage_int = (int) pourcentage;
+
+    Renderer::getInstance()->drawTexture(m_barre.get(), Vector2<float>(m_barre->getWidth()/2+JeuESIR::screenWidth/10*7, JeuESIR::screenHeight/10*9), Vector2<float>(m_barre->getWidth(), m_barre->getHeight()), 0.f);
+    for (int i = 0; i < pourcentage_int; i++) {
+       Renderer::getInstance()->drawTexture(m_vie.get(), Vector2<float>(JeuESIR::screenWidth/10*7+7+i, JeuESIR::screenHeight/10*9+6.5), Vector2<float>(m_vie->getWidth(), m_vie->getHeight()), 0.f);
+    }
+}
+
+void Game::updateMana() {
+    float tauxMana = (float) m_hero->getMana()/ (float) m_hero->getManaMax();
+    float pourcentage = tauxMana*100;
+	int pourcentage_int = (int) pourcentage;
+
+    Renderer::getInstance()->drawTexture(m_barre.get(), Vector2<float>(m_barre->getWidth()/2+JeuESIR::screenWidth/10*7, JeuESIR::screenHeight/10*8), Vector2<float>(m_barre->getWidth(), m_barre->getHeight()), 0.f);
+    for (int i = 0; i < pourcentage_int; i++) {
+       Renderer::getInstance()->drawTexture(m_mana.get(), Vector2<float>(JeuESIR::screenWidth/10*7+7+i, JeuESIR::screenHeight/10*8+6.5), Vector2<float>(m_mana->getWidth(), m_mana->getHeight()), 0.f);
+    }
 }

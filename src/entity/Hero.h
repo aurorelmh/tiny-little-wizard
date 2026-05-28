@@ -11,6 +11,9 @@
 
 class Hero : public PVEntity, public MoveEntity, public AttackEntity {
     private : 
+        int m_mana;
+        int m_mana_max;
+
         int m_score;
         int m_xp;
         int m_level;
@@ -31,6 +34,8 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             m_xp = 0;
             m_score = 0;
             m_level = 1;
+            m_mana = 100;
+            m_mana_max = 100;
             for (int i = 0; i < 5; ++i) {
                 m_competences[i] = nullptr;
             }
@@ -158,6 +163,9 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
         // Getters / Setters
         float getScore() const { return m_score; }
         void addScore(float points) { m_score += points; }
+
+        int getMana() { return m_mana; }
+        int getManaMax() { return m_mana_max; }
 };
 
 #endif

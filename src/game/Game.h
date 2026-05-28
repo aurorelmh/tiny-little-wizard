@@ -17,12 +17,16 @@
 class Game {
 
 private :
-	enum class GameState { PLAY, EXIT };
+	enum class GameState { PLAY, EXIT, DEAD };
 	GameState m_gameState;			//Etat du jeu
     std::shared_ptr<Map> m_map;		//Carte du jeu
 	std::shared_ptr<Hero> m_hero;	//Personnage dans le jeu
 	std::vector<std::shared_ptr<Projectile>> m_projectiles; // Projectiles dans le jeu
 	std::vector<std::shared_ptr<Entity>> m_entities; // Entities dans le jeu
+
+	std::shared_ptr<Texture> m_barre;
+    std::shared_ptr<Texture> m_vie;
+	std::shared_ptr<Texture> m_mana;
 
 public : 
     /// <summary>
@@ -53,7 +57,7 @@ private :
 	/// Charge la carte du jeu
 	/// </summary>
 	/// <param name="width">nom et chemin du fichier contenant la carte du jeu.</param>
-	void loadGame(const std::string & filename = "assets/maps/map_lvl1.csv");
+	void loadGame(const std::string & filename = "assets/maps/map2.txt");
 	/// <summary>
 	/// Charge lles caractéristique du personnage.
 	/// </summary>
@@ -83,6 +87,12 @@ private :
 	/// Fonction pour quitter le jeu et terminer SDL.
 	/// </summary>
 	void endGame();
+
+	void updateScore();
+
+	void updateLife();
+
+	void updateMana();
 
 };
 

@@ -27,6 +27,8 @@ protected:
 	
 	unsigned int m_width, m_height;		//Taille de la fenêtre
 
+	TTF_Font* m_font = TTF_OpenFont("assets/arial/ARIALBD.TTF", 20);
+
 	SDL_Window * m_window;	//fenêtre de rendu (SDL)
 
 	SDL_Renderer * m_renderer; //Moteur de rendu interne à SDL
@@ -57,6 +59,8 @@ public:
 	/// <returns></returns>
 	SDL_Renderer * getSdlRenderer() const { return m_renderer; }
 	
+
+	TTF_Font* font() const { return m_font; }
 	/// <summary>
 	/// Retourne la taille de la fenêtre
 	/// </summary>
