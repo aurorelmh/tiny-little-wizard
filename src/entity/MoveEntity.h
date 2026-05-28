@@ -31,7 +31,7 @@ public :
             auto end = elements.end();
             while(it != end) {
                 Vector2<float> dir = this->getPosition().direction((*it)->getPosition());
-                if(dir == v or Vector2<float>(dir[0], 0) == v or Vector2<float>(0, dir[1])) {
+                if(dir == v || Vector2<float>(dir[0], 0) == v || Vector2<float>(0, dir[1]) == v) {
                     break;
                 }
             }

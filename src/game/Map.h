@@ -18,7 +18,7 @@ class Map {
 private : 
 	inline static Map * map_instance = nullptr;
 
-    std::vector< std::vector< int > > m_map;	//un exemple de représentation de la carte sous forme de case
+    std::vector< std::vector< int > > m_map;
 	std::vector<std::shared_ptr<Entity>> m_entities;	//Un exemple de gestion des entitées
 
 	unsigned int m_sizeX;    //Taille de la carte

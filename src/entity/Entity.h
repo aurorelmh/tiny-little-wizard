@@ -1,8 +1,10 @@
 #ifndef _ENTITY_H
 #define _ENTITY_H
 
+
 #include "../utils/Vector2.h"
 #include "../game/Game.h"
+#include "../game/Map.h"
 #include "../graphics/Renderer.h"
 #include "../graphics/Texture.h"
 #include "../graphics/TextureManager.h"
