@@ -6,7 +6,7 @@ AURORE :
 
 
 CLERVIE :
-
+- setPosition dans MoveEntity ?
 
 
 KILLIAN :
