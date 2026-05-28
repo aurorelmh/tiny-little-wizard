@@ -32,6 +32,8 @@ class Competence {
         virtual void levelUpCompetence();
 
         std::string getName() const;
+
+        int getCout() { return this->m_cout; }
 };
 
 #endif
