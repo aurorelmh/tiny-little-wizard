@@ -15,10 +15,10 @@ public :
 
     virtual ~AttackEntity(){}
 
-    void shoot(const std::string &filename, const std::string &nameEntity, int speed=1){
-        new Projectile(m_position, m_size, filename, nameEntity, m_camp, speed);
+    template <class T, class... Args>
+    void shoot(std::vector<std::shared_ptr<Projectile>>& projectileVector, const std::string &filename, const std::string &nameEntity, Args&&... args){
+        projectileVector.push_back(std::make_shared<T>(m_position, m_size, filename, nameEntity, m_camp, std::forward<Args>(args)...));
     }
-
 };
 
 #endif //_ATTACKENTITY_H

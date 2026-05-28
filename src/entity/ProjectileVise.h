@@ -12,12 +12,13 @@ class ProjectileVise : public Projectile {
             return Vector2<float>(0.0f, 0.0f);
         }
         return (m_cible - getPosition()).normalized();
-    } 
+    }
     
     public:
 
-    ProjectileVise(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp, int speed = 1, const Vector2<float>& cible) 
-    : Projectile(position, size, filename, nameEntity, camp, speed), m_cible(cible) {}
+    ProjectileVise(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp, int speed, const Vector2<float>& cible) 
+        : Entity(position, size, filename, nameEntity, camp),
+          Projectile(position, size, filename, nameEntity, camp, speed), m_cible(cible) {}
     
     virtual ~ProjectileVise() {}
 
@@ -26,4 +27,4 @@ class ProjectileVise : public Projectile {
     }
 };
 
-#endif _PROJECTILE_VISE_H
+#endif // _PROJECTILE_VISE_H

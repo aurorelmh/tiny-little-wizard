@@ -2,8 +2,15 @@
 #define _COMPETENCE_H
 
 #include <string>
+#include <vector>
+#include <memory>
 
 class Hero; 
+class Projectile;
+class Entity;
+class FireBall;
+class Heal;
+class Shield;
 
 class Competence {        
     protected:
@@ -14,18 +21,17 @@ class Competence {
         const int m_level_max = 5;
 
     public:
-        Competence(Hero* user, const std::string& description, int cout) : 
-        m_user(user), m_description(description), m_cout(cout) {}
+        Competence(Hero* user, const std::string& description, int cout);
 
         virtual ~Competence() {}
 
-        virtual void use() = 0;
+        static std::vector<Competence*> generateRandomChoices(Hero* user);
 
-        void levelUpCompetence() {
-            m_level = std::min(m_level+1, m_level_max);
-        };
+        virtual void use(std::vector<std::shared_ptr<Projectile>>& projectileVector, std::vector<std::shared_ptr<Entity>>& entityVector) = 0;
 
-        std::string getName() const { return m_description; }
+        virtual void levelUpCompetence();
+
+        std::string getName() const;
 };
 
 #endif

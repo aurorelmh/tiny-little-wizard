@@ -1,6 +1,7 @@
 #include "Game.h"
 #include "../theme.h"
 
+
 #include <iostream>
 
 Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::PLAY) {
@@ -92,37 +93,44 @@ void Game::handleEvent() {
 				std::cout << "Down down" << ::std::endl;
 				m_hero->setDownPressed(true);
 				break;
-			/*
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
-				m_hero->shoot();
+				m_projectiles.push_back(std::make_shared<ProjectileRectiligne>(
+					m_hero->getPosition(),
+					Vector2<float>(10, 10),
+					"assets/player/laser.png",
+					"LaserHero",
+					Entity::Camps::hero, 
+					5                                 
+				));
 				break;
-			*/
-			/*
 			case SDLK_KP_1 :
 				std::cout << "Touche [1] : Choix nouvelle compétence 1" << std::endl;
-				m_hero->setChoixCompetence(0); 
+				m_hero->ajouterCompetenceChoisie(new FireBall(m_hero.get(), 10, Vector2<float>(20.0f, 20.0f), 25)); 
 				break;
 			case SDLK_KP_2 :
 				std::cout << "Touche [2] : Choix nouvelle compétence 2" << std::endl;
-				m_hero->setChoixCompetence(1); 
+				m_hero->ajouterCompetenceChoisie(new Heal(m_hero.get(), 15, 4)); 
 				break;
 			case SDLK_KP_3 :
 				std::cout << "Touche [3] : Choix nouvelle compétence 3" << std::endl;
-				m_hero->setChoixCompetence(2); 
+				m_hero->ajouterCompetenceChoisie(new Shield(m_hero.get(), 20, Vector2<float>(50.0f, 50.0f), 150));
 				break;
-            case 'a':
+			case SDLK_KP_4 :
+				std::cout << "[CHOIX] Option 4 : Aucune action définie" << std::endl;
+    			break;
+			case 'a':
 				std::cout << "Touche [A] : Choix compétence 1" << std::endl;
-				m_hero->setChoixCompetence(0); 
+				m_hero->utiliserCompetenceParIndex(0, m_projectiles, m_entities);
 				break;
 			case 'z':
 				std::cout << "Touche [Z] : Choix compétence 2" << std::endl;
-				m_hero->setChoixCompetence(1); 
+				m_hero->utiliserCompetenceParIndex(1, m_projectiles, m_entities);
 				break;
 			case 'e':
 				std::cout << "Touche [E] : Choix compétence 3" << std::endl;
-				m_hero->setChoixCompetence(2); 
-				break;
+				m_hero->utiliserCompetenceParIndex(2, m_projectiles, m_entities);
+			/*
 			case 'r':
 				std::cout << "Touche [R] : Choix compétence 4" << std::endl;
 				m_hero->setChoixCompetence(3); 
@@ -171,11 +179,30 @@ void Game::handleEvent() {
 void Game::update() {
 	Timer::getInstance().update();
 	m_hero->update();
+	for (auto& projectile : m_projectiles) {
+        projectile->update(); 
+    }
+	for (auto& entity : m_entities) {
+		entity->update();
+	}
+	m_projectiles.erase(
+        std::remove_if(m_projectiles.begin(), m_projectiles.end(),
+            [](const std::shared_ptr<Projectile>& p) {
+                return p->getPosition().getX() > JeuESIR::screenWidth;
+            }),
+        m_projectiles.end()
+    );
 }
 
 void Game::render() {
 	m_map->drawMap();
 	m_hero->render();
+	for (auto& projectile : m_projectiles) {
+        projectile->render();
+    }
+	for (auto& entity : m_entities) {
+		entity->render();
+	}
 	Renderer::getInstance()->render();
 }
 
