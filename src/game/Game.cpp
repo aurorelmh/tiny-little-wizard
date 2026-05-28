@@ -34,6 +34,8 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	//Load Hero
 	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
 
+	loadEnemy(Vector2<float>(100, 100), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "Mechant1");
+
 }
 
 void Game::loadGame(const std::string & filename){
@@ -46,6 +48,11 @@ void Game::loadGame(const std::string & filename){
 
 void Game::loadHero(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity) {
 	m_hero = std::shared_ptr<Hero>(new Hero(position, size, filename, nameEntity));
+}
+
+void Game::loadEnemy(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity) {
+	std::shared_ptr<Enemy> enemy = std::make_shared<Enemy>(position, size, filename, nameEntity);
+	m_enemies.push_back(enemy);
 }
 
 void Game::gameLoop()
@@ -114,6 +121,7 @@ void Game::handleEvent()
 				break;
 			case SDLK_SPACE:
 				loadGame("assets/maps/map2.txt");
+				break;
 				/*
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
@@ -194,12 +202,18 @@ void Game::update()
 {
 	Timer::getInstance().update();
 	m_hero->update();
+	for (std::shared_ptr<Enemy> enemy : m_enemies) {
+		enemy->update();
+    }
 }
 
 void Game::render()
 {
 	m_map->drawMap();
 	m_hero->render();
+	for (std::shared_ptr<Enemy> enemy : m_enemies) {
+		enemy->render();
+    }
 	Renderer::getInstance()->render();
 }
 

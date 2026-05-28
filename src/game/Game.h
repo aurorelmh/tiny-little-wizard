@@ -4,6 +4,7 @@
 #include "Map.h"
 #include "../utils/Timer.h"
 #include "../entity/Hero.h"
+#include "../entity/Enemy.h"
 
 /// <summary>
 /// Classe représentant la gestion du jeu
@@ -18,6 +19,8 @@ private :
     std::shared_ptr<Map> m_map;		//Carte du jeu
 	
 	std::shared_ptr<Hero> m_hero;	//Personnage dans le jeu
+
+	std::vector<std::shared_ptr<Enemy>> m_enemies;
 
 public : 
     /// <summary>
@@ -57,6 +60,14 @@ private :
     /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
     /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
 	void loadHero(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity);
+	/// <summary>
+	/// Charge lles caractéristique du personnage.
+	/// </summary>
+	/// <param name="position">Position dans le monde.</param>
+    /// <param name="size">Taille (largeur et hauteur) de l'entité.</param>
+    /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
+    /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
+	void loadEnemy(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity);
 
     /// <summary>
 	/// Boucle principale du jeu, permet de gérer toutes les "tapes d'un tour de jeu.
