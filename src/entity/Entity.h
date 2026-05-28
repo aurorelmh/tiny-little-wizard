@@ -6,6 +6,8 @@
 #include "../graphics/TextureManager.h"
 #include <set>
 
+typedef enum { obstacle, ennemi, héro } Type;
+
 class Entity {
 
 private:
@@ -32,7 +34,7 @@ public :
     /// <param name="size">Taille (largeur et hauteur) de l'entité.</param>
     /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
     /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
-    Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp=neutral);
+    Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity);
 
     /// <summary>
 	/// Destucteur de l'entité.

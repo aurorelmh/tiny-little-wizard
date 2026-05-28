@@ -1,0 +1,23 @@
+ALEXANDRE :
+modifier initialisation position projectile pour pas être au milieu du perso / mettre en dessous (calque inférieur) sur l'ecran pour pas qu'on le voit au départ. 
+
+AURORE :
+- ajout de la map comme attribut de Entity (même si pas forcément car certains types d'objets/ennemis ne seront que sur certains niveaux/certaines maps)
+
+
+CLERVIE :
+
+
+
+KILLIAN :
+
+
+
+MARION :
+
+Idées géniales :
+- boss final qui détruit tes compétences
+- sabreur
+
+
+
