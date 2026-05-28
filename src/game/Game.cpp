@@ -171,10 +171,6 @@ void Game::handleEvent() {
 void Game::update() {
 	Timer::getInstance().update();
 	m_hero->update();
-	updateScore();
-	if (!m_hero->isAlive())  {
-		m_gameState = GameState::DEAD;
-	}
 }
 
 void Game::render() {
@@ -182,16 +178,6 @@ void Game::render() {
 	m_hero->render();
 	Renderer::getInstance()->render();
 }
-
-void Game::updateScore() {
-	std::string score = "SCORE : "+std::to_string(m_hero->getScore());
-	TTF_Font* font = TTF_OpenFont("assets/arial/arial.ttf", 48);
-	Renderer::drawString(score, Vector2<float>(JeuESIR::screenWidth/10, JeuESIR::screenHeight/10), font, {0, 0, 0, 255}, 10);
-}
-
-void Game::updateLife() {}
-
-void Game::updateMana() {}
 
 void Game::endGame() {
 	std::cout << "Shutting down renderer..." << std::endl;
