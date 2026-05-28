@@ -1,4 +1,5 @@
 ALEXANDRE :
+description qui devrait être evolutive en fonction de la puissance capa.
 
 AURORE :
 - ajout de la map comme attribut de Entity
