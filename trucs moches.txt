@@ -1,7 +1,5 @@
 ALEXANDRE :
 
-
-
 AURORE :
 - ajout de la map comme attribut de Entity
 
@@ -15,6 +13,10 @@ KILLIAN :
 
 
 MARION :
+
+Idées géniales :
+- boss final qui détruit tes compétences
+- sabreur
 
 
 
