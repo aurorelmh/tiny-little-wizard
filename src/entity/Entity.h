@@ -17,7 +17,6 @@ public:
     typedef enum {alive, dead} Status;
 
 protected:
-
     Vector2<float> m_position;          //Position de l'entité dans le monde
     Vector2<float> m_size;              //Taille (width-height) de l'entie
     std::shared_ptr<Texture> m_texture; //Texture associé à l'entité

@@ -105,8 +105,10 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
 
         void utiliserCompetenceParIndex(int index, std::vector<std::shared_ptr<Projectile>>& projectileVector, std::vector<std::shared_ptr<Entity>>& entityVector) {
             if (index < 0 || index >= 5) return;
-            if (m_competences[index] != nullptr) {
+            int cout = m_competences[index]->getCout();
+            if (m_competences[index] != nullptr && canUseMana(cout)) {
                 m_competences[index]->use(projectileVector, entityVector); 
+                setMana(-cout); 
             } else {
                 std::cout << "[INFO] Le slot " << (index + 1) << " est vide !" << std::endl;
             }
@@ -159,6 +161,14 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             AttackEnttity::shoot("balle_hero.png", "ProjectileHero", v_dynamique);
         }
         */
+
+        bool canUseMana(int cout) const {
+            return m_mana >= cout;
+        }
+
+        void setMana(int cout) {
+            m_mana += cout;
+        }
 
         // Getters / Setters
         float getScore() const { return m_score; }
