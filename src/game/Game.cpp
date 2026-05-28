@@ -93,7 +93,7 @@ void Game::handleEvent()
 				m_gameState = GameState::EXIT;
 				break;
 			case SDLK_RETURN: 
-				loadGame("assets/maps/gameover.txt");
+				loadGame("assets/maps/map.txt");
 				break;
                 
 			case SDLK_RIGHT:
@@ -113,7 +113,7 @@ void Game::handleEvent()
 				m_hero->setDownPressed(true);
 				break;
 			case SDLK_SPACE:
-				loadGame("assets/maps/gameover2.txt");
+				loadGame("assets/maps/map2.txt");
 				/*
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
