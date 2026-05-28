@@ -1,19 +1,27 @@
 #ifndef _PROJECTILE_H
 #define _PROJECTILE_H
 
-#include "MoveEntity.h"
 #include "../utils/Vector2.h"
+#include "MoveEntity.h"
+#include "../utils/Timer.h"
 
 class Projectile : public MoveEntity {
+    protected:
+        Camps m_camp;
 
-public:
+    public:
 
-    Projectile(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp, const int speed=1):
-    MoveEntity(position, size, filename, nameEntity, camp, speed), m_speed(speed), m_camp(camp)
+    Projectile(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp, int speed = 1):
+        Entity(position, size, filename, nameEntity, camp),
+        MoveEntity(position, size, filename, nameEntity, camp, speed),
+        m_camp(camp)
     {}
 
-    void update();
+    virtual ~Projectile() {}
 
+    void update() override {
+        m_position = m_position + Vector2<float>(1.0f, 0.0f) * m_speed * Timer::dt();
+    }
 };
 
-#endif
+#endif // _PROJECTILE_H

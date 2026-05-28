@@ -2,23 +2,31 @@
 #define _HEAL_H
 
 #include "Competence.h"
+#include "../entity/Hero.h"
 
 class Heal : public Competence {
+    private:
+        int m_ratio;
 
-private:
-    float m_ratio;
+    public:
+        Heal(Hero* user, int cout, float ratio) : 
+        Competence(user, "Soin Magique", cout), m_ratio(ratio) {
+            m_description = "Capacité magique qui permet de se soigner de "+ std::to_string(m_ration*100) + "%";
+        }
 
-public:
-    Heal(Hero user, int cout, float ratio) : 
-    Competence(user, "Capacité magique qui permet de se soigner. PV soignés :"+(std::string) m_ratio*100+"%.", cout), m_ratio(ratio) {}
+        void use() override {
+            if (m_user != nullptr) {
+                int montantSoin = 5 * m_ratio;
+                m_user->setPV(montantSoin);
+                std::cout << "[SORT] Le Heros se soigne de " << montantSoin << " PV." << std::endl;
+            }
+        }
 
-    void use() override {
-        m_user.setPV(m_user.m_nbPV, m_user.m_maxPV*ratio)
-    }
-
-    void level_up() override {
-        m_ratio *= 1.1
-    }
+        void level_up() override {
+            Competence::levelUpCompetence();
+            m_ratio += 2;
+            m_description = "Capacite magique qui permet de se soigner de " + std::to_string(m_ratio * 100) + "%";
+        }
 };
 
 #endif

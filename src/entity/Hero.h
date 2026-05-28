@@ -1,27 +1,154 @@
 #ifndef _HERO_H
 #define _HERO_H
 
-#include "Entity.h"
+#include "PVEntity.h"
+#include "MoveEntity.h"
+#include "AttackEntity.h"
+#include "../competence/Competence.h"
+#include <iostream>
+#include <vector>
+#include <string>
 
-/// <summary>
-/// Classe représentant un personnage du jeu
-/// </summary>
-class Hero : public Entity {
+class Hero : public PVEntity, public MoveEntity, public AttackEntity {
+    private : 
+        int m_score;
+        int m_xp;
+        int m_level;
 
-public : 
-    /// <summary>
-	/// Constructeur du héro.
-	/// </summary>
-	/// <param name="position">Position dans le monde.</param>
-    /// <param name="size">Taille (largeur et hauteur) de l'entité.</param>
-    /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
-    /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
-    Hero(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity);
-    virtual ~Hero();
+        bool m_upPressed = false;
+        bool m_downPressed = false;
+        bool m_leftPressed = false;
+        bool m_rightPressed = false;
 
-    virtual void update() override;
-    virtual void render() override;
+        Competence* m_competences[5];
 
+    public :
+        Hero(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity) : 
+            Entity(position, size, filename, nameEntity, Entity::Camps::hero),
+            PVEntity(position, size, filename, nameEntity, Entity::Camps::hero, 500),     
+            MoveEntity(position, size, filename, nameEntity, Entity::Camps::hero, 1),   
+            AttackEntity(position, size, filename, nameEntity, Entity::Camps::hero) {
+            m_xp = 0;
+            m_score = 0;
+            m_level = 0;
+            for (int i = 0; i < 5; ++i) {
+                m_competences[i] = nullptr;
+            }
+        }
+
+        virtual ~Hero() {
+            for (int i = 0; i < 5; ++i) {
+                if (m_competences[i] != nullptr) {
+                    delete m_competences[i];
+                }
+            }
+        }
+
+        // Cycle de vie du jeu
+        virtual void update() override {
+            /*
+            if (!this->isAlive()) {
+                std::cout << "GAME OVER : Le Héros n'a plus de PV !" << std::endl; return; 
+                return;
+            }
+            */
+            /*
+            this->checkLevelUp();
+            */
+
+            if (m_leftPressed) { this->goLeft(); }
+            if (m_rightPressed) { this->goRight(); }
+            if (m_upPressed) { this->goUp(); }
+            if (m_downPressed) { this->goDown(); }
+
+            /*
+            if (this->searchCollision()) {
+                this->takeDamage(1);   
+                this->addScore(-10.0f);
+                std::cout << "[COLLISION] -1 PV, -10 points !" << std::endl;
+            }
+            */
+        }
+
+        virtual void render() override {
+            Entity::render();
+        }
+
+        /*
+        // Gestion des compétences
+        void checkLevelUp() {
+            int xpRequis = m_level * 100;
+            if (m_xp >= xpRequis) {
+                m_xp -= xpRequis;
+                m_level++;
+                std::cout << "\n======= LEVEL UP ! Le Héros passe Niveau " << m_level << " ! =======" << std::endl;
+                for (Competence* comp : m_competences) {
+                    if (comp != nullptr) {
+                        comp->levelUpCompetence(); 
+                    }
+                }
+                std::vector<Competence*> options = Competence::generateRandomChoices(this);
+                this->afficherMenuChoix(options);
+            }
+        }
+        */
+
+        /*
+        void utiliserCompetenceParIndex(int index) {
+            if (index < 0 || index >= 5) return;
+            if (m_competences[index] != nullptr) {
+                m_competences[index]->use(); 
+            } else {
+                std::cout << "[INFO] Le slot " << (index + 1) << " est vide !" << std::endl;
+            }
+        }
+        */
+
+        /*
+        void ajouterCompetenceChoisie(Competence* newComp) {
+            if (newComp == nullptr) return;
+            for (int i = 0; i < 5; ++i) {
+                if (m_competences[i] == nullptr) {
+                    m_competences[i] = newComp;
+                    std::cout << "[SUCCÈS] '" << newComp->getName() << "' équipée au slot " << (i + 1) << std::endl;
+                    return;
+                }
+            }
+            std::cout << "[SLOTS PLEINS] Remplacement de la compétence du slot 1 !" << std::endl;
+            delete m_competences[0]; 
+            m_competences[0] = newComp;
+        }
+        */
+
+        // Setters des touches
+        void setUpPressed(bool pressed) { m_upPressed = pressed; }
+        void setDownPressed(bool pressed) { m_downPressed = pressed; }
+        void setLeftPressed(bool pressed) { m_leftPressed = pressed; }
+        void setRightPressed(bool pressed) { m_rightPressed = pressed; }
+
+        /*
+        // Gestion des PV
+        virtual void takeDamage(int amount) override {
+            this->setPV(amount);
+            std::cout << "[DÉGÂTS] Le Héros perd " << amount << " PV. Restant : " << this->getPV() << std::endl;
+        }
+        */
+
+        virtual bool isAlive() const {
+            return m_status == alive;
+        }
+
+        /*
+        // Gestion Attack
+        virtual void shoot() override {
+            int vitesseProjectileDynamique = 4 * m_level;
+            AttackEnttity::shoot("balle_hero.png", "ProjectileHero", v_dynamique);
+        }
+        */
+
+        // Getters / Setters
+        float getScore() const { return m_score; }
+        void addScore(float points) { m_score += points; }
 };
 
-#endif //_HERO_H
+#endif

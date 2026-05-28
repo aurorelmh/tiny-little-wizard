@@ -2,30 +2,30 @@
 #define _COMPETENCE_H
 
 #include <string>
-#include "Hero.h"
 
-class Competence {
+class Hero; 
 
-private:
-    const int m_level_max = 5;
-    int m_level = 1;
-    
-protected:
-    Hero m_user;
-    const std::string m_description;
-    int m_cout;
+class Competence {        
+    protected:
+        Hero* m_user;
+        std::string m_description;
+        int m_cout;
+        int m_level = 1;
+        const int m_level_max = 5;
 
+    public:
+        Competence(Hero* user, const std::string& description, int cout) : 
+        m_user(user), m_description(description), m_cout(cout) {}
 
-public:
-    Competence(Hero user, std::string description, int cout) : 
-    m_description(description), m_cout(cout) {}
+        virtual ~Competence() {}
 
-    virtual void use();
+        virtual void use() = 0;
 
-    void level_up() {
-        m_level = std::max(m_level+1, m_level_max)
-    }
+        void levelUpCompetence() {
+            m_level = std::min(m_level+1, m_level_max);
+        };
 
+        std::string getName() const { return m_description; }
 };
 
 #endif

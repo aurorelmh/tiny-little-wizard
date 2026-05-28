@@ -8,29 +8,23 @@ Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::PLA
     loadGame("assets/maps/map.txt");
 }
 
-Game::~Game()
-{
+Game::~Game() {
 }
 
-void Game::run()
-{
+void Game::run() {
 	gameLoop();
 	endGame();
 }
 
 void Game::initGame(unsigned int width, unsigned int height) {
-
     // 1 - Initialization of SDL
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
 		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
 		exit(3);
 	}
-
     Renderer::initialize(width, height);
-
     //Load Texture
     Theme::loadTextureMap();
-
 	//Load Hero
 	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
 
@@ -44,23 +38,16 @@ void Game::loadHero(const Vector2<float>& position, const Vector2<float>& size, 
 	m_hero = std::shared_ptr<Hero>(new Hero(position, size, filename, nameEntity));
 }
 
-void Game::gameLoop()
-{
-
+void Game::gameLoop() {
 	//// The main event loop
-	while (m_gameState != GameState::EXIT)
-	{
+	while (m_gameState != GameState::EXIT) {
 		Timer::getInstance().start();
-
 		// 1 - We handle events 
 		handleEvent();
-
 		// 2 - We update the simulation
 		update();
-		
 		// 3 - We render the scene
 		render();
-
 		//4 - We limit the frame rate
 		Uint64 frameTime = Timer::getInstance().getTicks();
 		if(TICKS_PER_FRAME > frameTime) {
@@ -70,10 +57,8 @@ void Game::gameLoop()
 	}
 }
 
-void Game::handleEvent()
-{
+void Game::handleEvent() {
 	SDL_Event event;
-	
 	while (SDL_PollEvent(&event)) {
 		switch (event.type)
 		{
@@ -93,19 +78,60 @@ void Game::handleEvent()
 				break;
 			case SDLK_RIGHT:
 				std::cout << "Right down" << ::std::endl;
+				m_hero->setRightPressed(true);
 				break;
 			case SDLK_LEFT:
 				std::cout << "Left down" << ::std::endl;
+				m_hero->setLeftPressed(true);
 				break;
 			case SDLK_UP:
 				std::cout << "Up down" << ::std::endl;
+				m_hero->setUpPressed(true);
 				break;
 			case SDLK_DOWN:
 				std::cout << "Down down" << ::std::endl;
+				m_hero->setDownPressed(true);
 				break;
+			/*
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
+				m_hero->shoot();
 				break;
+			*/
+			/*
+			case SDLK_KP_1 :
+				std::cout << "Touche [1] : Choix nouvelle compétence 1" << std::endl;
+				m_hero->setChoixCompetence(0); 
+				break;
+			case SDLK_KP_2 :
+				std::cout << "Touche [2] : Choix nouvelle compétence 2" << std::endl;
+				m_hero->setChoixCompetence(1); 
+				break;
+			case SDLK_KP_3 :
+				std::cout << "Touche [3] : Choix nouvelle compétence 3" << std::endl;
+				m_hero->setChoixCompetence(2); 
+				break;
+            case 'a':
+				std::cout << "Touche [A] : Choix compétence 1" << std::endl;
+				m_hero->setChoixCompetence(0); 
+				break;
+			case 'z':
+				std::cout << "Touche [Z] : Choix compétence 2" << std::endl;
+				m_hero->setChoixCompetence(1); 
+				break;
+			case 'e':
+				std::cout << "Touche [E] : Choix compétence 3" << std::endl;
+				m_hero->setChoixCompetence(2); 
+				break;
+			case 'r':
+				std::cout << "Touche [R] : Choix compétence 4" << std::endl;
+				m_hero->setChoixCompetence(3); 
+				break;
+			case 't':
+				std::cout << "Touche [T] : Choix compétence 5" << std::endl;
+				m_hero->setChoixCompetence(4); 
+				break;
+			*/
 			default:
 				break;
 			}
@@ -114,15 +140,19 @@ void Game::handleEvent()
 			switch (event.key.keysym.sym) {
 			case SDLK_LEFT:
 				std::cout << "Left up" << ::std::endl;
+				m_hero->setLeftPressed(false);
 				break;
 			case SDLK_RIGHT:
 				std::cout << "Right up" << ::std::endl;
+				m_hero->setRightPressed(false);
 				break;
 			case SDLK_UP:
 				std::cout << "up up" << ::std::endl;
+				m_hero->setUpPressed(false);
 				break;
 			case SDLK_DOWN:
 				std::cout << "down up" << ::std::endl;
+				m_hero->setDownPressed(false);
 				break;
 			case SDLK_SPACE:
 				std::cout << "space up" << ::std::endl;
@@ -138,20 +168,18 @@ void Game::handleEvent()
 
 }
 
-void Game::update()
-{
+void Game::update() {
+	Timer::getInstance().update();
 	m_hero->update();
 }
 
-void Game::render()
-{
+void Game::render() {
 	m_map->drawMap();
 	m_hero->render();
 	Renderer::getInstance()->render();
 }
 
-void Game::endGame()
-{
+void Game::endGame() {
 	std::cout << "Shutting down renderer..." << std::endl;
 	Renderer::finalize();
 	std::cout << "Shutting down SDL" << std::endl;

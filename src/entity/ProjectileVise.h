@@ -1,24 +1,29 @@
-#ifndef _PROJECTILEVISE_H
-#define _PROJECTILEVISE_H
+#ifndef _PROJECTILE_VISE_H
+#define _PROJECTILE_VISE_H
 
 #include "Projectile.h"
 
 class ProjectileVise : public Projectile {
-
-protected:
-    Vector2<float> m_cible;
+    protected:
+        Vector2<float> m_cible;
 
     Vector2<float> calculerMouvement() {
-        return (m_cible-getPosition()).normalized();
+        if (m_cible == getPosition()) {
+            return Vector2<float>(0.0f, 0.0f);
+        }
+        return (m_cible - getPosition()).normalized();
     } 
     
-public:
-    ProjectileVise(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Vector2<float>& cible, Camps camp, const int speed = 1): 
-    Projectile(position, size, filename, nameEntity, camp, speed), m_cible(cible) {}
+    public:
+
+    ProjectileVise(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp, int speed = 1, const Vector2<float>& cible) 
+    : Projectile(position, size, filename, nameEntity, camp, speed), m_cible(cible) {}
     
+    virtual ~ProjectileVise() {}
+
     void update() override {
-        setPosition(getPosition()+calculereMouvement()*m_speed);
+        m_position = m_position + calculerMouvement() * m_speed * Timer::dt();
     }
 };
 
-#endif
+#endif _PROJECTILE_VISE_H

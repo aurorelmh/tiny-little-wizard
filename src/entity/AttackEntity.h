@@ -2,6 +2,7 @@
 #define _ATTACKENTITY_H
 
 #include "Entity.h"
+#include "Projectile.h"
 
 /// <summary>
 /// Classe représentant une entité qui peut attaquer
@@ -17,6 +18,7 @@ public :
     void shoot(const std::string &filename, const std::string &nameEntity, int speed=1){
         new Projectile(m_position, m_size, filename, nameEntity, m_camp, speed);
     }
+
 };
 
-#endif
+#endif //_ATTACKENTITY_H

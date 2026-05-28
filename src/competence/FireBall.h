@@ -2,25 +2,31 @@
 #define _FIREBALL_H
 
 #include "Competence.h"
+#include "Hero.h"
 
 class FireBall : public Competence {
+    private:
+        int m_degats;
+        Vector2<float> m_size;
 
-private:
-    int m_degats;
-    Vector2<float> m_size;
+    public:
+        FireBall(Hero* user, int cout, const Vector2<float>& size, int degats) : 
+        Competence(user, "Boule de Feu", cout), m_size(size) {
+            m_description = "Tire une boule de Feu. Projets Rectilignes. Dégats infligés: "+ std::string(m_degats); 
+        }
 
-public:
-    FireBall(Hero user, "Tire une boule de Feu. Projets Rectilignes. Dégats infligés: "+(std::string) , int cout, Vector2<float>& size) : 
-    Competence(user, description, cout), m_size(size) {}
+        void use() override {
+            std::cout << "[SORT] Lancement d'une Boule de Feu via AttackEntity !" << std::endl;
+            int vitesseBouleDeFeu = 4 + m_level;
+            m_user->shoot("fireball.png", "BouleDeFeu", vitesseBouleDeFeu);
+        }
 
-    void use() override {
-        new ProjectileRectiligne(m_user.getPosition(), m_size, filename, nameentity, user.m_camp);
-    }
-
-    void level_up() override {
-        m_size *= 1.05
-        m_degats *= 1.05
-    }
+        void levelUpCompetence() override {
+            Competence::levelUpCompetence();
+            m_size += 2;
+            m_degats += 2;
+            m_description = "Tire une boule de Feu. Degats: " + std::to_string(m_degats);
+        }
 };
 
 #endif

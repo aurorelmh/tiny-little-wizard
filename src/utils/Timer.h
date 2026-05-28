@@ -18,6 +18,9 @@ protected :
 
     Uint64 m_startTicks;
     Uint64 m_count;
+
+    Uint64 m_lastTicks;
+    float m_deltaTime;
     
     Timer();
 
@@ -29,6 +32,10 @@ public :
     Timer& operator=(const Timer& copy) = delete;
 
 	static Timer& getInstance();
+
+    static float dt() {
+        return getInstance().m_deltaTime;
+    }
 
     Uint64 getTicks() const;
     double getSeconds() const;
