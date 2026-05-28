@@ -49,7 +49,7 @@ std::vector<Vector2<float>> * Entity::makeBoxPerception(const std::vector<Vector
 template <class T>
 std::vector<T*> Entity::perceive() {
 		std::vector<Vector2<float>> zone = makeBoxPerception(*makeBox());
-		std::vector<std::shared_ptr<Entity>> elements = Map::getInstance().getEntities();
+		std::vector<std::shared_ptr<Entity>> elements = Game::getMap().getEntities();
 		std::vector<Entity*> result;
 		for (auto it = elements.begin(), end = elements.end(); it != end; ++it)
 		{

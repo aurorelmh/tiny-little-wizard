@@ -16,6 +16,10 @@ void Game::run() {
 	endGame();
 }
 
+shared_ptr<Map> & Game::getMap() {
+		return m_map;
+	}
+
 void Game::initGame(unsigned int width, unsigned int height) {
     // 1 - Initialization of SDL
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
