@@ -126,7 +126,7 @@ void Game::handleEvent()
 			case 's' :
 				loadGame("assets/maps/map2.txt");
 				break;
-				/*
+
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
 				m_projectiles.push_back(std::make_shared<ProjectileRectiligne>(
