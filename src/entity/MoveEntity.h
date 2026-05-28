@@ -2,28 +2,35 @@
 #define _MOVEENTITY_H
 
 #include "Entity.h"
+#include "../utils/MathUtils.h"
+#include "../utils/Timer.h"
 
 /// <summary>
 /// Classe représentant une entité qui peut se déplacer
 /// </summary>
-class MoveEntity : public Entity {
+class MoveEntity : virtual public Entity {
+
+protected:
+    int m_speed;
 
 public : 
-    /// <summary>
-	/// Constructeur de l'entité qui peut se déplacer.
-	/// </summary>
-	/// <param name="position">Position dans le monde.</param>
-    /// <param name="size">Taille (largeur et hauteur) de l'entité.</param>
-    /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
-    /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
-    MoveEntity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp):
-    Entity(position, size, filename, nameEntity, camp){}
+    MoveEntity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp, int speed=1):
+    Entity(position, size, filename, nameEntity, camp), m_speed(speed){}
+    
     virtual ~MoveEntity();
 
     void setPosition(const Vector2<float>& position) {
         m_position = position;
     }
 
+    void goLeft() {
+        m_position += Vector2(-1, 0)*m_speed*Timer::dt();
+    }
+
+    void goRight() {
+        m_position += Vector2(1, 0)*m_speed*Timer::dt();
+    }
+
 };
 
-#endif //_MOVEENTITY_H
+#endif

@@ -4,11 +4,16 @@
 #include "../utils/Vector2.h"
 #include "../graphics/Texture.h"
 #include "../graphics/TextureManager.h"
+#include <set>
 
 class Entity {
 
+private:
+    static std::set<Entity*> s_contenant;
+
 public:
     typedef enum {neutral, enemy, hero} Camps;
+    typedef enum {alive, dead} Status;
 
 protected:
 
@@ -17,6 +22,7 @@ protected:
     std::shared_ptr<Texture> m_texture; //Texture associé à l'entité
     std::string m_nameEntity;           //Nom de l'entité dans la liste
     Camps m_camp;
+    Status m_status;
 
 public : 
     /// <summary>
@@ -51,6 +57,8 @@ public :
 	/// Affichage de l'entité dans la fenêtre du jeu.
 	/// </summary>
     virtual void render();
+
+    void isDead();
 
 };
 
