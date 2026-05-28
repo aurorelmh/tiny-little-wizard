@@ -34,6 +34,10 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	//Load Hero
 	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
 
+	m_barre = TextureManager::getInstance()->loadTexture("assets/player/barre.png", "Barre");
+    m_vie = TextureManager::getInstance()->loadTexture("assets/player/rouge.png", "Vie");
+	m_mana = TextureManager::getInstance()->loadTexture("assets/player/bleu.png", "Mana");
+
 }
 
 void Game::loadGame(const std::string & filename){
@@ -194,12 +198,18 @@ void Game::update()
 {
 	Timer::getInstance().update();
 	m_hero->update();
+	if (!m_hero->isAlive())  {
+		m_gameState = GameState::DEAD;
+	}
 }
 
 void Game::render()
 {
 	m_map->drawMap();
 	m_hero->render();
+	updateScore();
+	updateLife();
+	updateMana();
 	Renderer::getInstance()->render();
 }
 
@@ -209,4 +219,33 @@ void Game::endGame()
 	Renderer::finalize();
 	std::cout << "Shutting down SDL" << std::endl;
 	SDL_Quit();
+}
+
+void Game::updateScore() {
+	std::string score = "SCORE : "+std::to_string(m_hero->getScore());
+	Renderer::getInstance()->drawString(score, Vector2<float>(JeuESIR::screenWidth/20, JeuESIR::screenHeight/20), Renderer::getInstance()->font(), {0, 0, 0, 255}, 10);
+}
+
+void Game::updateLife() {
+
+    float tauxLife = (float) m_hero->getPV()/ (float) m_hero->getPVMax();
+    float pourcentage = tauxLife*100;
+	int pourcentage_int = (int) pourcentage;
+
+    Renderer::getInstance()->drawTexture(m_barre.get(), Vector2<float>(m_barre->getWidth()/2+JeuESIR::screenWidth/10*7, JeuESIR::screenHeight/10*9), Vector2<float>(m_barre->getWidth(), m_barre->getHeight()), 0.f);
+    for (int i = 0; i < pourcentage_int; i++) {
+       Renderer::getInstance()->drawTexture(m_vie.get(), Vector2<float>(JeuESIR::screenWidth/10*7+7+i, JeuESIR::screenHeight/10*9+6.5), Vector2<float>(m_vie->getWidth(), m_vie->getHeight()), 0.f);
+    }
+}
+
+void Game::updateMana() {
+
+    float tauxMana = (float) m_hero->getMana()/ (float) m_hero->getManaMax();
+    float pourcentage = tauxMana*100;
+	int pourcentage_int = (int) pourcentage;
+
+    Renderer::getInstance()->drawTexture(m_barre.get(), Vector2<float>(m_barre->getWidth()/2+JeuESIR::screenWidth/10*7, JeuESIR::screenHeight/10*8), Vector2<float>(m_barre->getWidth(), m_barre->getHeight()), 0.f);
+    for (int i = 0; i < pourcentage_int; i++) {
+       Renderer::getInstance()->drawTexture(m_mana.get(), Vector2<float>(JeuESIR::screenWidth/10*7+7+i, JeuESIR::screenHeight/10*8+6.5), Vector2<float>(m_mana->getWidth(), m_mana->getHeight()), 0.f);
+    }
 }

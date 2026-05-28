@@ -29,6 +29,8 @@ Renderer::~Renderer()
 
 void Renderer::initialize(unsigned int width, unsigned int height)
 {
+	TTF_Init();
+	
 	std::cout << "Initialize Renderer" << std::endl;
 	m_singleton = std::unique_ptr<Renderer>(new Renderer(width, height));
 }

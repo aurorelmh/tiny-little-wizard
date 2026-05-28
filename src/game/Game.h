@@ -12,12 +12,16 @@ class Game {
 
 private :
 
-	enum class GameState { PLAY, EXIT };
+	enum class GameState { PLAY, EXIT, DEAD };
 	GameState m_gameState;			//Etat du jeu
 
     std::shared_ptr<Map> m_map;		//Carte du jeu
 	
 	std::shared_ptr<Hero> m_hero;	//Personnage dans le jeu
+
+	std::shared_ptr<Texture> m_barre;
+    std::shared_ptr<Texture> m_vie;
+	std::shared_ptr<Texture> m_mana;
 
 public : 
     /// <summary>
@@ -78,6 +82,12 @@ private :
 	/// Fonction pour quitter le jeu et terminer SDL.
 	/// </summary>
 	void endGame();
+
+	void updateScore();
+
+	void updateLife();
+
+	void updateMana();
 
 };
 
