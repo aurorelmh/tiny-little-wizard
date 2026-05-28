@@ -2,13 +2,10 @@
 #define _ENTITY_H
 
 #include "../utils/Vector2.h"
-#include "../graphics/Renderer.h"
 #include "../graphics/Texture.h"
 #include "../graphics/TextureManager.h"
 #include <set>
 #include <iostream>
-
-class Map;
 
 class Entity {
 
@@ -25,7 +22,6 @@ protected:
     Vector2<float> m_size;              //Taille (width-height) de l'entie
     std::shared_ptr<Texture> m_texture; //Texture associé à l'entité
     std::string m_nameEntity;           //Nom de l'entité dans la liste
-    float m_perception;                 //Distance de perception de l'entité
     Camps m_camp;
     Status m_status;
 
@@ -44,10 +40,7 @@ public :
 	/// </summary>
     virtual ~Entity();
 
-    const Vector2<float> & getPosition() ;
-    const Vector2<float> & getSize();
-    std::vector<Vector2<float>> * makeBox();
-    std::vector<Vector2<float>> * makeBoxPerception(const std::vector<Vector2<float>> & box);
+    const Vector2<float>& getPosition();
 
     /// <summary>
 	/// Permet de charger la texutre et de l'associer à l'entité.
@@ -65,13 +58,6 @@ public :
 	/// Affichage de l'entité dans la fenêtre du jeu.
 	/// </summary>
     virtual void render();
-
-    /// <summary>
-	/// Perçoit les obstacles/ennemis (autres entités) autour de lui
-	/// </summary>
-    /// <returns> Les entités perçues autour de la position de notre entité </returns> 
-    template <class T>
-	std::vector<T*> perceive();
 
     void isDead();
 
