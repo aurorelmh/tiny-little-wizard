@@ -1,5 +1,5 @@
 ALEXANDRE :
-description qui devrait être evolutive en fonction de la puissance capa.
+modifier initialisation position projectile pour pas être au milieu du perso / mettre en dessous (calque inférieur) sur l'ecran pour pas qu'on le voit au départ. 
 
 AURORE :
 - ajout de la map comme attribut de Entity
