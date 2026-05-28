@@ -16,16 +16,15 @@ class Entity;
 class Map {
 
 private : 
+	inline static Map * map_instance = nullptr;
 
     std::vector< std::vector< int > > m_map;	//un exemple de représentation de la carte sous forme de case
-
-	std::vector<std::shared_ptr<Entity>> _entities;	//Un exemple de gestion des entitées
+	std::vector<std::shared_ptr<Entity>> m_entities;	//Un exemple de gestion des entitées
 
 	unsigned int m_sizeX;    //Taille de la carte
 	unsigned int m_sizeY;
 
 public :
-
     /// <summary>
 	/// Constructeur de la carte du jeu.
 	/// </summary>
@@ -36,6 +35,12 @@ public :
 	/// </summary>
 	virtual ~Map();
 
+	static Map & getInstance() {
+		if(!map_instance) {
+			map_instance = new Map;
+		}
+		return *map_instance;
+	}
     /// <summary>
 	/// Getter sur la taille de la carte.
 	/// </summary>
@@ -46,6 +51,13 @@ public :
 	/// </summary>
 	/// <returns>Taille</returns>
 	unsigned int getSizeY() const { return m_sizeY; }
+	/// <summary>
+	/// Getter sur la liste d'entités sur la carte.
+	/// </summary>
+	/// <returns>Entités</returns>
+	std::vector<std::shared_ptr<Entity>> getEntities() const {
+		return m_entities;
+	}
 	/// <summary>
 	/// Retroune le type de texture d'une case.
 	/// </summary>

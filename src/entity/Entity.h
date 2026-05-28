@@ -1,12 +1,14 @@
 #ifndef _ENTITY_H
 #define _ENTITY_H
 
+#include "../game/Map.h"
 #include "../utils/Vector2.h"
+#include "../graphics/Renderer.h"
 #include "../graphics/Texture.h"
 #include "../graphics/TextureManager.h"
 #include <set>
 
-typedef enum { obstacle, ennemi, héro } Type;
+class Map;
 
 class Entity {
 
@@ -23,6 +25,7 @@ protected:
     Vector2<float> m_size;              //Taille (width-height) de l'entie
     std::shared_ptr<Texture> m_texture; //Texture associé à l'entité
     std::string m_nameEntity;           //Nom de l'entité dans la liste
+    float m_perception;                 //Distance de perception de l'entité
     Camps m_camp;
     Status m_status;
 
@@ -34,14 +37,17 @@ public :
     /// <param name="size">Taille (largeur et hauteur) de l'entité.</param>
     /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
     /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
-    Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity);
+    Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity,  Camps camp);
 
     /// <summary>
 	/// Destucteur de l'entité.
 	/// </summary>
     virtual ~Entity();
 
-    const Vector2<float>& getPosition();
+    const Vector2<float> & getPosition() ;
+    const Vector2<float> & getSize();
+    std::vector<Vector2<float>> * makeBox();
+    std::vector<Vector2<float>> * makeBoxPerception(const std::vector<Vector2<float>> & box);
 
     /// <summary>
 	/// Permet de charger la texutre et de l'associer à l'entité.
@@ -59,6 +65,13 @@ public :
 	/// Affichage de l'entité dans la fenêtre du jeu.
 	/// </summary>
     virtual void render();
+
+    /// <summary>
+	/// Perçoit les obstacles/ennemis (autres entités) autour de lui
+	/// </summary>
+    /// <returns> Les entités perçues autour de la position de notre entité </returns> 
+    template <class T>
+	std::vector<T*> perceive();
 
     void isDead();
 

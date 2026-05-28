@@ -9,6 +9,7 @@ Map::Map(std::string filename)
 
 Map::~Map()
 {
+	map_instance = nullptr;
 }
 
 int Map::type(int x, int y) const
