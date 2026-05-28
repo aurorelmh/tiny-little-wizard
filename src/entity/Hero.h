@@ -11,6 +11,9 @@
 
 class Hero : public PVEntity, public MoveEntity, public AttackEntity {
     private : 
+        int m_mana;
+        int m_mana_max;
+
         int m_score;
         int m_xp;
         int m_level;
@@ -30,7 +33,9 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             AttackEntity(position, size, filename, nameEntity, Entity::Camps::hero) {
             m_xp = 0;
             m_score = 0;
-            m_level = 0;
+            m_level = 1;
+            m_mana = 100;
+            m_mana_max = 100;
             for (int i = 0; i < 5; ++i) {
                 m_competences[i] = nullptr;
             }
@@ -46,12 +51,10 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
 
         // Cycle de vie du jeu
         virtual void update() override {
-            /*
             if (!this->isAlive()) {
                 std::cout << "GAME OVER : Le Héros n'a plus de PV !" << std::endl; return; 
                 return;
             }
-            */
             /*
             this->checkLevelUp();
             */
@@ -70,11 +73,19 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             */
         }
 
+        
+
         virtual void render() override {
             Entity::render();
         }
 
-        /*
+        int getLevel() const { return m_level; }
+        
+        void addXp(int amount) { 
+            m_xp += amount; 
+            checkLevelUp();
+        }
+
         // Gestion des compétences
         void checkLevelUp() {
             int xpRequis = m_level * 100;
@@ -91,20 +102,16 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
                 this->afficherMenuChoix(options);
             }
         }
-        */
 
-        /*
-        void utiliserCompetenceParIndex(int index) {
+        void utiliserCompetenceParIndex(int index, std::vector<std::shared_ptr<Projectile>>& projectileVector, std::vector<std::shared_ptr<Entity>>& entityVector) {
             if (index < 0 || index >= 5) return;
             if (m_competences[index] != nullptr) {
-                m_competences[index]->use(); 
+                m_competences[index]->use(projectileVector, entityVector); 
             } else {
                 std::cout << "[INFO] Le slot " << (index + 1) << " est vide !" << std::endl;
             }
         }
-        */
 
-        /*
         void ajouterCompetenceChoisie(Competence* newComp) {
             if (newComp == nullptr) return;
             for (int i = 0; i < 5; ++i) {
@@ -118,7 +125,16 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             delete m_competences[0]; 
             m_competences[0] = newComp;
         }
-        */
+
+        void afficherMenuChoix(const std::vector<Competence*>& options) {
+            std::cout << "--- MENU DE SÉLECTION ---" << std::endl;
+            for (size_t i = 0; i < options.size(); ++i) {
+                if (options[i] != nullptr) {
+                    std::cout << "[" << (i + 1) << "] " << options[i]->getName() << std::endl;
+                }
+            }
+            std::cout << "[0] Ne rien choisir (Garder mon build actuel)" << std::endl;
+        }
 
         // Setters des touches
         void setUpPressed(bool pressed) { m_upPressed = pressed; }
@@ -126,13 +142,11 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
         void setLeftPressed(bool pressed) { m_leftPressed = pressed; }
         void setRightPressed(bool pressed) { m_rightPressed = pressed; }
 
-        /*
         // Gestion des PV
-        virtual void takeDamage(int amount) override {
-            this->setPV(amount);
+        virtual void takeDamage(int amount) {
+            this->setPV(-amount);
             std::cout << "[DÉGÂTS] Le Héros perd " << amount << " PV. Restant : " << this->getPV() << std::endl;
         }
-        */
 
         virtual bool isAlive() const {
             return m_status == alive;
@@ -149,6 +163,9 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
         // Getters / Setters
         float getScore() const { return m_score; }
         void addScore(float points) { m_score += points; }
+
+        int getMana() { return m_mana; }
+        int getManaMax() { return m_mana_max; }
 };
 
 #endif

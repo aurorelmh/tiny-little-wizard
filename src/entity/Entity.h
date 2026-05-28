@@ -61,6 +61,8 @@ public :
 
     void isDead();
 
+    std::string getNameEntity() const { return m_nameEntity; }
+
 };
 
 #endif //_ENTITY_H

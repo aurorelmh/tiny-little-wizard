@@ -1,24 +1,29 @@
 #ifndef _SHIELD_H
 #define _SHIELD_H
 
-#include "Competence.h"
 #include "../entity/Hero.h"
+#include "../entity/PVEntity.h"
 
-class Shield : public Competence {
+class Shield : public Competence, public Entity {
     private:
         Vector2<float> m_size;
         int m_nbPV;
+        Entity* m_owner;
 
     public:
         Shield(Hero* user, int cout, const Vector2<float>& size, int nbPV) : 
-        Competence(user, "Bouclie Protecteur", cout), m_size(size), m_nbPV(nbPV) {
-            m_description = "Génère un bouclier. PV du bouclier: "+ std::to_string(m_nbPV) 
+            Entity(user->getPosition(), size, "assets/player/shield.png", "Shield", Entity::neutral),
+            Competence(user, "Bouclie Protecteur", cout), m_size(size), m_nbPV(nbPV), m_owner(user) {
+            m_description = "Génère un bouclier. PV du bouclier: "+ std::to_string(m_nbPV);
         }
 
-        void use() override {
-            if (m_user != nullptr) {
-                new PVEntity(m_user->getPosition(), m_size, "shield.png", "Shield", Entity::hero, m_nbPV);
-                std::cout << "[SORT] Bouclier actif (PV: " << m_nbPV << ")" << std::endl;
+        virtual ~Shield() {}
+
+        void use(std::vector<std::shared_ptr<Projectile>>& projectileVector, std::vector<std::shared_ptr<Entity>>& entityVector) override {
+            Hero* heroOwner = dynamic_cast<Hero*>(m_owner);
+            if (heroOwner != nullptr) {
+                auto monBouclier = std::make_shared<Shield>(heroOwner, m_cout, m_size, m_nbPV);
+                entityVector.push_back(monBouclier);
             }
         }
 
@@ -27,6 +32,12 @@ class Shield : public Competence {
             m_nbPV = static_cast<int>(m_nbPV * 1.1f);
             m_description = "Genere un bouclier. PV du bouclier: " + std::to_string(m_nbPV);
         }
+
+        void update() override {
+            if (m_owner != nullptr) {
+                this->m_position = m_owner->getPosition();
+            }
+        }
 };
 
-#endif
+#endif //_SHIELD_H

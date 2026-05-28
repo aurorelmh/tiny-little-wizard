@@ -11,10 +11,12 @@ class Heal : public Competence {
     public:
         Heal(Hero* user, int cout, float ratio) : 
         Competence(user, "Soin Magique", cout), m_ratio(ratio) {
-            m_description = "Capacité magique qui permet de se soigner de "+ std::to_string(m_ration*100) + "%";
+            m_description = "Capacité magique qui permet de se soigner de "+ std::to_string((int)(m_ratio*100)) + "%";
         }
 
-        void use() override {
+        virtual ~Heal() {}
+
+        void use(std::vector<std::shared_ptr<Projectile>>& projectileVector, std::vector<std::shared_ptr<Entity>>& entityVector) override {
             if (m_user != nullptr) {
                 int montantSoin = 5 * m_ratio;
                 m_user->setPV(montantSoin);
@@ -22,7 +24,7 @@ class Heal : public Competence {
             }
         }
 
-        void level_up() override {
+        void levelUpCompetence() {
             Competence::levelUpCompetence();
             m_ratio += 2;
             m_description = "Capacite magique qui permet de se soigner de " + std::to_string(m_ratio * 100) + "%";

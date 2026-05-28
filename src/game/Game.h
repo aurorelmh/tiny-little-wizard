@@ -5,6 +5,12 @@
 #include "../utils/Timer.h"
 #include "../entity/Hero.h"
 #include "../entity/Enemy.h"
+#include "../entity/ProjectileRectiligne.h"
+#include "../entity/ProjectileVise.h"
+#include "../competence/FireBall.h"
+#include "../competence/Heal.h"
+#include "../competence/Shield.h"
+#include "../config.h"
 
 /// <summary>
 /// Classe représentant la gestion du jeu
@@ -12,13 +18,16 @@
 class Game {
 
 private :
-
-	enum class GameState { PLAY, EXIT };
+	enum class GameState { PLAY, EXIT, DEAD };
 	GameState m_gameState;			//Etat du jeu
-
     std::shared_ptr<Map> m_map;		//Carte du jeu
-	
 	std::shared_ptr<Hero> m_hero;	//Personnage dans le jeu
+	std::vector<std::shared_ptr<Projectile>> m_projectiles; // Projectiles dans le jeu
+	std::vector<std::shared_ptr<Entity>> m_entities; // Entities dans le jeu
+
+	std::shared_ptr<Texture> m_barre;
+    std::shared_ptr<Texture> m_vie;
+	std::shared_ptr<Texture> m_mana;
 
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
 
@@ -89,6 +98,12 @@ private :
 	/// Fonction pour quitter le jeu et terminer SDL.
 	/// </summary>
 	void endGame();
+
+	void updateScore();
+
+	void updateLife();
+
+	void updateMana();
 
 };
 

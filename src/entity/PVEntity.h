@@ -27,6 +27,8 @@ public :
 
     int getPV(){ return m_nbPV; }
 
+    int getPVMax() { return m_maxPV; }
+
     void setPV(int change) {
         m_nbPV += change;
         if (m_nbPV <= 0){
@@ -40,6 +42,8 @@ public :
         m_maxPV += change;
         m_nbPV = m_maxPV;
     }
+
+    virtual void update() override {}
 
 };
 
