@@ -19,7 +19,9 @@ int Map::type(int x, int y) const
 
 void Map::loadMap(std::string filename)
 {
-	m_map = (new CSVReader(filename))->getData();
+	CSVReader reader(filename); 
+	m_map = reader.getData();
+    
 	m_sizeY = m_map.size();
 	m_sizeX = m_map.front().size();
 }

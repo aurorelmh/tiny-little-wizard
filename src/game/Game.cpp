@@ -5,49 +5,66 @@
 
 Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::PLAY) {
     initGame(width, height);
-    loadGame("assets/maps/map.txt");
+    loadGame();
 }
 
-Game::~Game() {
+Game::~Game()
+{
 }
 
-void Game::run() {
+void Game::run()
+{
 	gameLoop();
 	endGame();
 }
 
 void Game::initGame(unsigned int width, unsigned int height) {
+
     // 1 - Initialization of SDL
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
 		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
 		exit(3);
 	}
+
     Renderer::initialize(width, height);
+
     //Load Texture
     Theme::loadTextureMap();
+
 	//Load Hero
 	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
 
 }
 
 void Game::loadGame(const std::string & filename){
-    m_map = std::make_shared<Map>(filename);
+    if (m_map != nullptr) {
+        m_map->loadMap(filename);
+    } else {
+        m_map = std::make_shared<Map>(filename);
+    }
 }
 
 void Game::loadHero(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity) {
 	m_hero = std::shared_ptr<Hero>(new Hero(position, size, filename, nameEntity));
 }
 
-void Game::gameLoop() {
+void Game::gameLoop()
+{
+
 	//// The main event loop
-	while (m_gameState != GameState::EXIT) {
+	while (m_gameState != GameState::EXIT)
+	{
 		Timer::getInstance().start();
+
 		// 1 - We handle events 
 		handleEvent();
+
 		// 2 - We update the simulation
 		update();
+		
 		// 3 - We render the scene
 		render();
+
 		//4 - We limit the frame rate
 		Uint64 frameTime = Timer::getInstance().getTicks();
 		if(TICKS_PER_FRAME > frameTime) {
@@ -57,8 +74,10 @@ void Game::gameLoop() {
 	}
 }
 
-void Game::handleEvent() {
+void Game::handleEvent()
+{
 	SDL_Event event;
+	
 	while (SDL_PollEvent(&event)) {
 		switch (event.type)
 		{
@@ -73,9 +92,10 @@ void Game::handleEvent() {
 				std::cout << "Exit signal detected" << ::std::endl;
 				m_gameState = GameState::EXIT;
 				break;
-			case SDLK_RETURN:
-				std::cout << "Enter" << ::std::endl;
+			case SDLK_RETURN: 
+				loadGame("assets/maps/gameover.txt");
 				break;
+                
 			case SDLK_RIGHT:
 				std::cout << "Right down" << ::std::endl;
 				m_hero->setRightPressed(true);
@@ -92,7 +112,9 @@ void Game::handleEvent() {
 				std::cout << "Down down" << ::std::endl;
 				m_hero->setDownPressed(true);
 				break;
-			/*
+			case SDLK_SPACE:
+				loadGame("assets/maps/gameover2.txt");
+				/*
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
 				m_hero->shoot();
@@ -168,18 +190,21 @@ void Game::handleEvent() {
 
 }
 
-void Game::update() {
+void Game::update()
+{
 	Timer::getInstance().update();
 	m_hero->update();
 }
 
-void Game::render() {
+void Game::render()
+{
 	m_map->drawMap();
 	m_hero->render();
 	Renderer::getInstance()->render();
 }
 
-void Game::endGame() {
+void Game::endGame()
+{
 	std::cout << "Shutting down renderer..." << std::endl;
 	Renderer::finalize();
 	std::cout << "Shutting down SDL" << std::endl;

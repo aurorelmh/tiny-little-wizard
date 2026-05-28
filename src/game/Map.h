@@ -25,6 +25,7 @@ private :
 	unsigned int m_sizeY;
 
 public :
+
     /// <summary>
 	/// Constructeur de la carte du jeu.
 	/// </summary>
@@ -35,7 +36,7 @@ public :
 	/// </summary>
 	virtual ~Map();
 
-	static Map & getInstance() {
+		static Map & getInstance() {
 		if(!map_instance) {
 			map_instance = new Map;
 		}

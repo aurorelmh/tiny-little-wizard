@@ -16,7 +16,7 @@ private :
 	GameState m_gameState;			//Etat du jeu
 
     std::shared_ptr<Map> m_map;		//Carte du jeu
-
+	
 	std::shared_ptr<Hero> m_hero;	//Personnage dans le jeu
 
 public : 
@@ -48,7 +48,7 @@ private :
 	/// Charge la carte du jeu
 	/// </summary>
 	/// <param name="width">nom et chemin du fichier contenant la carte du jeu.</param>
-	void loadGame(const std::string & filename = "assets/maps/map_lvl1.csv");
+	void loadGame(const std::string & filename = "assets/maps/map2.txt");
 	/// <summary>
 	/// Charge lles caractéristique du personnage.
 	/// </summary>
