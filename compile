@@ -1,0 +1,11 @@
+mkdir build
+cmake -B build
+cmake --build build --target clean
+cmake --build build
+rm -f ./projet
+if [ -e ./build/projet ]; then
+	echo "projet: compilation OK"
+	ln -s build/projet projet
+else
+	echo "projet: compilation FAILED"
+fi
