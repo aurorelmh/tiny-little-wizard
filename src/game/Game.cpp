@@ -9,37 +9,26 @@ Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::PLA
     loadGame();
 }
 
-Game::~Game()
-{
-}
+Game::~Game() { }
 
-void Game::run()
-{
+void Game::run() {
 	gameLoop();
 	endGame();
 }
 
 void Game::initGame(unsigned int width, unsigned int height) {
-
-    // 1 - Initialization of SDL
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
 		SDL_Log("Unable to initialize SDL: %s", SDL_GetError());
 		exit(3);
 	}
-
     Renderer::initialize(width, height);
-
-    //Load Texture
     Theme::loadTextureMap();
-
-	//Load Hero
 	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
-
 	loadEnemy(Vector2<float>(100, 100), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "Mechant1");
+	loadBoss(Vector2<float>(400, 100), Vector2<float>(100, 100), "assets/enemy/Mechant.png", "BossFinal");
 	m_barre = TextureManager::getInstance()->loadTexture("assets/player/barre.png", "Barre");
     m_vie = TextureManager::getInstance()->loadTexture("assets/player/rouge.png", "Vie");
 	m_mana = TextureManager::getInstance()->loadTexture("assets/player/bleu.png", "Mana");
-
 }
 
 void Game::loadGame(const std::string & filename){
@@ -59,6 +48,10 @@ void Game::loadEnemy(const Vector2<float>& position, const Vector2<float>& size,
 	m_enemies.push_back(enemy);
 }
 
+void Game::loadBoss(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity) {
+    auto boss = std::make_shared<Boss>(position, size, filename, nameEntity);
+    m_enemies.push_back(boss);
+}
 void Game::gameLoop()
 {
 
@@ -126,17 +119,9 @@ void Game::handleEvent()
 			case 's' :
 				loadGame("assets/maps/map2.txt");
 				break;
-
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
-				m_projectiles.push_back(std::make_shared<ProjectileRectiligne>(
-					m_hero->getPosition(),
-					Vector2<float>(10, 10),
-					"assets/player/laser.png",
-					"LaserHero",
-					Entity::Camps::hero, 
-					5                                 
-				));
+				m_projectiles.push_back(std::make_shared<ProjectileRectiligne>(m_hero->getPosition(),Vector2<float>(10, 10), "assets/player/laser.png", "LaserHero", Entity::Camps::hero, 15));
 				break;
 			case SDLK_KP_1 :
 				std::cout << "Touche [1] : Choix nouvelle compétence 1" << std::endl;
@@ -215,28 +200,27 @@ void Game::update()
 	Timer::getInstance().update();
 	m_hero->update();
 	for (std::shared_ptr<Enemy> enemy : m_enemies) {
-		enemy->update();
-    }
+		if (enemy) {
+            enemy->update();
+            enemy->updateShootTimer(m_projectiles);
+            if (auto boss = std::dynamic_pointer_cast<Boss>(enemy)) {
+                boss->updateBoss(m_projectiles, m_hero->getPosition());
+            }
+        }
+	}
 	for (auto& projectile : m_projectiles) {
         projectile->update(); 
     }
 	for (auto& entity : m_entities) {
 		entity->update();
 	}
-	m_projectiles.erase(
-        std::remove_if(m_projectiles.begin(), m_projectiles.end(),
-            [](const std::shared_ptr<Projectile>& p) {
-                return p->getPosition().getX() > JeuESIR::screenWidth;
-            }),
-        m_projectiles.end()
-    );
 	if (!m_hero->isAlive())  {
 		m_gameState = GameState::DEAD;
 	}
+	m_projectiles.erase(std::remove_if(m_projectiles.begin(), m_projectiles.end(), [](const std::shared_ptr<Projectile>& p) { Vector2<float> pos = p->getPosition(); return (pos.getX() < 0 || pos.getX() > JeuESIR::screenWidth || pos.getY() < 0 || pos.getY() > JeuESIR::screenHeight);}),m_projectiles.end());
 }
 
-void Game::render()
-{
+void Game::render() {
 	m_map->drawMap();
 	m_hero->render();
 	for (std::shared_ptr<Enemy> enemy : m_enemies) {
@@ -254,8 +238,7 @@ void Game::render()
 	Renderer::getInstance()->render();
 }
 
-void Game::endGame()
-{
+void Game::endGame() {
 	std::cout << "Shutting down renderer..." << std::endl;
 	Renderer::finalize();
 	std::cout << "Shutting down SDL" << std::endl;
@@ -268,7 +251,6 @@ void Game::updateScore() {
 }
 
 void Game::updateLife() {
-
     float tauxLife = (float) m_hero->getPV()/ (float) m_hero->getPVMax();
     float pourcentage = tauxLife*100;
 	int pourcentage_int = (int) pourcentage;

@@ -5,14 +5,20 @@
 
 class ProjectileRectiligne : public Projectile {
     public : 
+        const float pixel_scale = 750.0f;
+
         ProjectileRectiligne(const Vector2<float>& position, const Vector2<float>& size, const std::string& filename, const std::string& nameEntity, Entity::Camps camp, float speed)
             : Entity(position, size, filename, nameEntity, camp),
               Projectile(position, size, filename, nameEntity, camp, speed) {}
         
-        void update() { 
-            int val;
-            (m_camp == Entity::Camps::enemy) ? val = m_speed : val = -m_speed; 
-            setPosition(getPosition() + Vector2<float>(0, val));
+        void update() {
+            float direction = (m_camp == Entity::Camps::enemy) ? 1.0f : -1.0f;
+            float deplacementY = (m_speed * pixel_scale) * direction * Timer::dt();
+            setPosition(getPosition() + Vector2<float>(0, deplacementY));
+        }
+
+        virtual void takeDamage(int amount) override {
+            m_status = dead; 
         }
 };
 

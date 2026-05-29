@@ -70,6 +70,7 @@ public :
 
     std::string getNameEntity() const { return m_nameEntity; }
 
+    virtual void takeDamage(int amount) = 0;
 };
 
 #endif //_ENTITY_H

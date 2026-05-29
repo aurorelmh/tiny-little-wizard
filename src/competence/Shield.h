@@ -38,6 +38,11 @@ class Shield : public Competence, public Entity {
                 this->m_position = m_owner->getPosition();
             }
         }
+
+        virtual void takeDamage(int amount) override {
+            m_nbPV -= amount;
+            if (m_nbPV <= 0) m_status = dead;
+        }
 };
 
 #endif //_SHIELD_H

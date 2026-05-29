@@ -6,10 +6,10 @@
 std::set<Entity*> Entity::s_contenant = std::set<Entity*>();
 
 Entity::Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, float m_perception, Camps camp):
-    m_position(position), m_size(size), m_nameEntity(nameEntity), m_perception(m_perception), m_camp(camp), m_status(alive){
+    m_position(position), m_size(size), m_nameEntity(nameEntity), m_camp(camp), m_status(alive){
         loadTexture(filename, m_nameEntity);
         s_contenant.insert(this);
-		makeBox(&m_box);
+        makeBox(&m_box);
 		makeBox(&m_box_perception, true);
 }
 

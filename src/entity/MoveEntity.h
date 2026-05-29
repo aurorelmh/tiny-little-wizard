@@ -14,11 +14,11 @@ class MoveEntity : virtual public Entity {
 
 protected:
     int m_speed;
-    const float pixel_scale = 750.0f;
+    const float pixel_scale = 500.0f;
 
 public : 
     MoveEntity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp, int speed=1):
-    Entity(position, size, filename, nameEntity, camp), m_speed(speed){}
+    Entity(position, size, filename, nameEntity, 20, camp), m_speed(speed){}
     
     virtual ~MoveEntity() {}
 
@@ -82,31 +82,42 @@ bool canMove(Vector2<float> & v) {
 
     void goLeft() {
         Vector2<float> v = Vector2<float>(-1.0f, 0.0f);
+        m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        /*
         if(canMove(v)) {
             m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
         }
+        */
     }
 
     void goRight() {
         Vector2<float> v = Vector2<float>(1.0f, 0.0f);
+        m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        /*
         if(canMove(v)) {
             m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
         }
+        */
     }
 
     void goUp() {
         Vector2<float> v = Vector2<float>(0.0f, -1.0f);
+        m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        /*
         if(canMove(v)) {
             m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
         }
+        */
     }
 
     void goDown() {
         Vector2<float> v = Vector2<float>(0.0f, 1.0f);
+        m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        /*
         if(canMove(v)) {
             m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
         }
+        */
     }
 };
-
 #endif //_MOVEENTITY_H

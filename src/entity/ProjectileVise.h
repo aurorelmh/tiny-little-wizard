@@ -8,10 +8,10 @@ class ProjectileVise : public Projectile {
         Vector2<float> m_cible;
 
     Vector2<float> calculerMouvement() {
-        if (m_cible == getPosition()) {
-            return Vector2<float>(0.0f, 0.0f);
-        }
-        return (m_cible - getPosition()).normalized();
+        Vector2<float> direction = m_cible - getPosition();
+        float longueur = std::sqrt(direction.getX() * direction.getX() + direction.getY() * direction.getY());
+        if (longueur < 1.0f) return Vector2<float>(0.0f, 0.0f);
+        return direction.normalized();
     }
     
     public:
@@ -23,8 +23,10 @@ class ProjectileVise : public Projectile {
     virtual ~ProjectileVise() {}
 
     void update() override {
-        m_position = m_position + calculerMouvement() * m_speed * Timer::dt();
+        m_position = m_position + (calculerMouvement() * m_speed * 0.05f);
     }
+
+    virtual void takeDamage(int amount) override {}
 };
 
 #endif // _PROJECTILE_VISE_H
