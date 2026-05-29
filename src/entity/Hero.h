@@ -79,8 +79,6 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             Entity::render();
         }
 
-<<<<<<< HEAD
-=======
         int getLevel() const { return m_level; }
         
         void addXp(int amount) { 
@@ -88,7 +86,6 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             checkLevelUp();
         }
 
->>>>>>> 8441ee3b21a5a0200e2c9579bc63e547036164ca
         // Gestion des compétences
         bool checkLevelUp() {
             int xpRequis = m_level * 100;

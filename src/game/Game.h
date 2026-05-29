@@ -18,15 +18,11 @@
 class Game {
 
 private :
-<<<<<<< HEAD
 
 	enum class GameState { PLAY, EXIT, DEAD, CHOICE_CAPA, CHOICE_SLOT};
 
 	int m_i=0;
 
-=======
-	enum class GameState { PLAY, EXIT, DEAD };
->>>>>>> 8441ee3b21a5a0200e2c9579bc63e547036164ca
 	GameState m_gameState;			//Etat du jeu
     std::shared_ptr<Map> m_map;		//Carte du jeu
 	std::shared_ptr<Hero> m_hero;	//Personnage dans le jeu
@@ -37,14 +33,11 @@ private :
     std::shared_ptr<Texture> m_vie;
 	std::shared_ptr<Texture> m_mana;
 
-<<<<<<< HEAD
 	std::shared_ptr<Texture> m_gameover;
 	std::shared_ptr<Texture> m_gameover2;
 	std::shared_ptr<Texture> m_choosecapa;
 	std::shared_ptr<Texture> m_card; 
-=======
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
->>>>>>> 8441ee3b21a5a0200e2c9579bc63e547036164ca
 
 public : 
     /// <summary>

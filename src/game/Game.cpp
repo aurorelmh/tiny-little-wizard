@@ -91,12 +91,11 @@ void Game::gameLoop()
 
 			default:
 			break;
-
-			Uint64 frameTime = Timer::getInstance().getTicks();
-			if(TICKS_PER_FRAME > frameTime) {
-				SDL_Delay( TICKS_PER_FRAME - frameTime);
-			}
-
+		}
+		
+		Uint64 frameTime = Timer::getInstance().getTicks();
+		if(TICKS_PER_FRAME > frameTime) {
+			SDL_Delay( TICKS_PER_FRAME - frameTime);
 		}
 
 	}
@@ -126,6 +125,10 @@ void Game::handleEvent()
 			case SDLK_RETURN: 
 				loadGame("assets/maps/map.txt");
 				break;
+
+			case 'c':
+				m_gameState = GameState::CHOICE_CAPA;
+				break; 
                 
 			case SDLK_RIGHT:
 				std::cout << "Right down" << ::std::endl;
@@ -251,24 +254,12 @@ void Game::update()
         m_projectiles.end()
     );
 	if (!m_hero->isAlive())  {
-		m_gameState = GameState::DEAD;
-	}
-	/*
-	if (m_hero->checkLevelUp() &&  m_gameState!=GameState::DEAD) {
-		
-		Competence * capa = loopChoixCapacite();
-		bool boucle = true;
-		for (int i=0; i<5; i++) {
-			if (m_hero->getCompetence(i)==nullptr && boucle==true) {
-				boucle = false;
-				m_hero->setCompetence(i, capa);
-			}
-		}
-		if (boucle) {
-			loopChoixSlot(capa);
-		}
-	}
-		*/
+        m_gameState = GameState::DEAD;
+    }
+
+    if (m_hero->checkLevelUp() && m_gameState != GameState::DEAD) {
+        m_gameState = GameState::CHOICE_CAPA;
+    }
 }
 
 void Game::render()
@@ -365,9 +356,9 @@ Competence * Game::handleEvent_capa(std::vector<Competence*>  competences) {
 			}
 		}
 	}
+	return nullptr;
 }
 void Game::handleEvent_slot(Competence * competence) {
-	
 	SDL_Event event;
 	
 	while (SDL_PollEvent(&event)) {
@@ -419,36 +410,57 @@ void Game::handleEvent_slot(Competence * competence) {
 Competence * Game::loopChoixCapacite() {
 
 	// Tirage des 3 compétences
-	std::vector<Competence*> m_competences;
-	for (int i=0; i<3; i++) {
-		m_competences.push_back(nullptr);
+	static std::vector<Competence*> m_competences;
+	static bool tirer = true;
+	if (tirer) {
+		m_competences = Competence::generateRandomChoices(m_hero.get());
+		tirer = false;
 	}
 
-	if (m_competences[0]!=nullptr){
-
-		Renderer::getInstance()->drawTexture(m_choosecapa.get(), Vector2<float>(0, 0), Vector2<float>(m_choosecapa->getWidth(), m_choosecapa->getHeight()), 0.f);
-		for (int i = 0; i<3; i ++) {
-			Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
-			std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_competences[i]->getFilename(), m_competences[i]->getNameEntity());
-			Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
-		}
-		Competence * competence = handleEvent_capa(m_competences);
-		if (competence != nullptr) {
-			return competence;
-		}
+	Renderer::getInstance()->drawTexture(m_choosecapa.get(), Vector2<float>(m_choosecapa->getWidth()/2, m_choosecapa->getHeight()/2), Vector2<float>(m_choosecapa->getWidth(), m_choosecapa->getHeight()), 0.f);
+	for (int i = 0; i<3; i ++) {
+		Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1), JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
+		std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_competences[i]->getFilename(), m_competences[i]->getNameEntity());
+		Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1), JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
 	}
+
 	Renderer::getInstance()->render();
+
+	Competence * competence = handleEvent_capa(m_competences);
+
+	if (competence != nullptr) {
+		tirer = true;
+		m_competences.clear();
+
+		bool boucle = true;
+        for (int i = 0; i < 5; i++) {
+            if (m_hero->getCompetence(i) == nullptr && boucle == true) {
+                boucle = false;
+                m_hero->setCompetence(i, competence);
+                m_gameState = GameState::PLAY;
+            }
+        }
+        if (boucle) {
+            m_gameState = GameState::CHOICE_SLOT;
+            loopChoixSlot(competence);
+        }
+		return competence;
+	}
+	return nullptr;	
 }
 void Game::loopChoixSlot(Competence * competence) {
 
-	for (int i = 0; i<5; i ++) {
-		Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
-		std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_hero->getCompetence(i)->getFilename(), m_hero->getCompetence(i)->getNameEntity());
-		Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
-	}
+	while (m_gameState == GameState::CHOICE_SLOT) {
+		Renderer::getInstance()->drawTexture(m_choosecapa.get(), Vector2<float>(m_choosecapa->getWidth()/2, m_choosecapa->getHeight()/2), Vector2<float>(m_choosecapa->getWidth(), m_choosecapa->getHeight()), 0.f);
+		for (int i = 0; i<5; i ++) {
+			Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1), JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
+			std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_hero->getCompetence(i)->getFilename(), m_hero->getCompetence(i)->getNameEntity());
+			Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1), JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
+		}
 
-	handleEvent_slot(competence);
-	Renderer::getInstance()->render();
+		handleEvent_slot(competence);
+		Renderer::getInstance()->render();
+	}
 
 }
 void Game::handleEvent_GameOver() {
