@@ -45,6 +45,8 @@ public :
     const Vector2<float>& getPosition();
     const Vector2<float>& getSize();
     const std::vector<float> getBox();
+    const Entity::Camps getCamp();
+
     void makeBox(bool perception = false);
 
     /// <summary>

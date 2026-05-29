@@ -32,7 +32,7 @@ bool canMove(Vector2<float> & v) {
             auto it = elements.begin();
             auto end = elements.end();
             bool cont = true;
-            while(cont && it != end) {
+            while(cont && it != end && (*it)->getCamp() == enemy) {
                 std::vector<float> box = (*it)->getBox();
                 if(((*it)->getPosition()[0] <= m_position[0] && m_position[0] <= box[2]) && ((box[1] <= m_box[1] && m_box[1] <= box[3]) || (box[1] <= m_position[1] && m_position[1] <= box[3]) || (box[1] <= m_box[3] && m_box[3] <= box[3]))) {
                     if(v[0] < 0) {
@@ -86,46 +86,36 @@ bool canMove(Vector2<float> & v) {
 
     void goLeft() {
         Vector2<float> v = Vector2<float>(-1.0f, 0.0f);
-        m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
-        /*
         if(canMove(v)) {
             setPosition(m_position + v * (m_speed*pixel_scale) * Timer::dt());
             makeBox();
         }
-        */
     }
 
     void goRight() {
         Vector2<float> v = Vector2<float>(1.0f, 0.0f);
-        m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
-        /*
         if(canMove(v)) {
             setPosition(m_position + v * (m_speed*pixel_scale) * Timer::dt());
             makeBox();
         }
-        */
     }
 
     void goUp() {
         Vector2<float> v = Vector2<float>(0.0f, -1.0f);
         m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
-        /*
         if(canMove(v)) {
             setPosition(m_position + v * (m_speed*pixel_scale) * Timer::dt());
             makeBox();
         }
-        */
     }
 
     void goDown() {
         Vector2<float> v = Vector2<float>(0.0f, 1.0f);
         m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
-        /*
         if(canMove(v)) {
             setPosition(m_position + v * (m_speed*pixel_scale) * Timer::dt());
             makeBox();
         }
-        */
     }
 };
 #endif //_MOVEENTITY_H
