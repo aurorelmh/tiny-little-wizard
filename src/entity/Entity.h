@@ -9,14 +9,12 @@
 
 class Entity {
 
-private:
-    static std::set<Entity*> s_contenant;
-
 public:
     typedef enum {neutral, enemy, hero} Camps;
     typedef enum {alive, dead} Status;
 
 protected:
+    static std::set<Entity*> s_contenant;
     Vector2<float> m_position;          //Position de l'entité dans le monde
     Vector2<float> m_size;              //Taille (width-height) de l'entie
     std::shared_ptr<Texture> m_texture; //Texture associé à l'entité
@@ -52,7 +50,7 @@ public :
     /// <summary>
 	/// Permet de charger la texutre et de l'associer à l'entité.
 	/// </summary>
-     /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
+    /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
     /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
     void loadTexture(const std::string &filename, const std::string &nameEntity);
     
@@ -65,7 +63,7 @@ public :
 	/// Affichage de l'entité dans la fenêtre du jeu.
 	/// </summary>
     virtual void render();
-    
+
     std::vector<Entity*> perceive();
 
     void isDead();

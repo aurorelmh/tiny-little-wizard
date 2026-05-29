@@ -2,6 +2,7 @@
 #define _PVENTITY_H
 
 #include "Entity.h"
+#include "Projectile.h"
 
 /// <summary>
 /// Classe représentant une entité qui peut se déplacer
@@ -47,6 +48,37 @@ class PVEntity : public virtual Entity {
         virtual void takeDamage(int amount) override {
             m_nbPV -= amount;
             if (m_nbPV < 0) { m_nbPV = 0 ;}
+        }
+
+        std::vector<Projectile*> perceive() {
+            std::vector<Projectile*> result;
+            for (auto it = s_contenant.begin(), end = s_contenant.end(); it != end; ++it) {
+                Projectile * current = dynamic_cast<Projectile*>(*it);
+                if (dynamic_cast<PVEntity*>(current) != this && current != nullptr && current->getCamp() != this->getCamp()) {
+                    // if (((x_min de ent dans range x de zone) OU (x_max de ent dans range x de zone)) ET ((y_min de nt dans range y de zone) OU (y_max de ent dans range y de zone)))
+                    if(((m_box[0] <= m_box_perception[0] && m_box_perception[0] <= m_box[2]) || (m_box[0] <= m_box_perception[2] && m_box_perception[2] <= m_box[2])) && ((m_box[1] <= m_box_perception[1] && m_box_perception[1] <= m_box[3]) || (m_box[1] <= m_box_perception[3] && m_box_perception[3] <= m_box[3]))) {
+                        result.push_back(current);
+                    }
+                }
+            }
+            return result;
+        }
+
+        void collisionPV() {
+            std::vector<Projectile*> elements = perceive();
+            if(!elements.empty()) {
+                auto it = elements.begin();
+                auto end = elements.end();
+                while(it != end) {
+                    if((*it)->getCamp() != this->getCamp()) {
+                        if(((m_box[0] <= (*it)->getPosition()[0]) && ((*it)->getPosition()[0] <= m_box[2])) && ((m_box[1] <= (*it)->getPosition()[1]) && ((*it)->getPosition()[1] <= m_box[3]))) {
+                            this->takeDamage((*it)->getDegats());
+                            (*it)->isDead();
+                        }
+                    }
+                ++it;
+                }
+            }
         }
 };
 

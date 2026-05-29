@@ -81,6 +81,7 @@ void Game::loadBoss(const Vector2<float>& position, const Vector2<float>& size, 
     auto boss = std::make_shared<Boss>(position, size, filename, nameEntity);
     m_enemies.push_back(boss);
 }
+
 void Game::gameLoop()
 {
 	while(m_gameState != GameState::EXIT) {
@@ -119,7 +120,6 @@ void Game::gameLoop()
 		if(TICKS_PER_FRAME > frameTime) {
 			SDL_Delay( TICKS_PER_FRAME - frameTime);
 		}
-
 	}
 }
 
@@ -244,7 +244,6 @@ void Game::handleEvent()
 			break;
 		}
 	}
-
 }
 
 void Game::update()
