@@ -43,6 +43,8 @@ public :
         m_nbPV = m_maxPV;
     }
 
+    virtual void update() override {}
+
 };
 
 #endif //_PVENTITY_H

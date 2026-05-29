@@ -15,11 +15,15 @@ namespace Theme {
         //loadTextureMap("assets/tiles/grassCenter.png",0);
         //loadTextureMap("assets/tiles/grassGreenCenter.png",1);
 
-        loadTextureMap("assets/tiles/GRASS.png",0);
-        loadTextureMap("assets/tiles/BRICK2.png",1);
-        loadTextureMap("assets/tiles/WATER.png",2);
-        loadTextureMap("assets/tiles/LAVA.png",3);
+    for (int i = 0; i <= 9; i++) {
+        std::string pathGrass = "assets/tiles/grass0" + std::to_string(i) + ".png";
+        loadTextureMap(pathGrass, i);
+    }
 
+    for (int i = 10; i <= 19; i++) {
+        std::string pathBrick = "assets/tiles/Brick0" + std::to_string(i-10) + ".png";
+        loadTextureMap(pathBrick, i);
+    }
     }
 
 

@@ -27,6 +27,18 @@ public:
 	}
 	
 	/// <summary>
+    /// Accesseurs pour obtenir X et Y de manière explicite.
+    /// </summary>
+	Scalar getX() const { return m_coordinates[0]; }
+    Scalar getY() const { return m_coordinates[1]; }
+
+	/// <summary>
+    /// Mutateurs pour modifier X et Y
+    /// </summary>
+	void setX(Scalar x) { m_coordinates[0] = x; }
+    void setY(Scalar y) { m_coordinates[1] = y; }
+
+	/// <summary>
 	/// Gets the value of the coordinate designated by index.
 	/// </summary>
 	/// <param name="index">The index of the coordinate.</param>
@@ -141,6 +153,12 @@ public:
 	bool operator != (const Vector2 & v) const
 	{
 		return !((*this) == v);
+	}
+
+	Vector2<Scalar>& operator+=(const Vector2<Scalar>& other) {
+		setX(getX() + other.getX());
+		setY(getY() + other.getY());
+		return *this;
 	}
 	
 	/// <summary>
