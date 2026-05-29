@@ -24,8 +24,6 @@ void Game::initGame(unsigned int width, unsigned int height) {
     Renderer::initialize(width, height);
     Theme::loadTextureMap();
 	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
-	loadEnemy(Vector2<float>(100, 100), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "Mechant1");
-	loadBoss(Vector2<float>(400, 100), Vector2<float>(100, 100), "assets/enemy/Mechant.png", "BossFinal");
 	m_barre = TextureManager::getInstance()->loadTexture("assets/player/barre.png", "Barre");
     m_vie = TextureManager::getInstance()->loadTexture("assets/player/rouge.png", "Vie");
 	m_mana = TextureManager::getInstance()->loadTexture("assets/player/bleu.png", "Mana");
@@ -198,6 +196,7 @@ void Game::handleEvent()
 void Game::update()
 {
 	Timer::getInstance().update();
+	gererVagues();
 	m_hero->update();
 	for (std::shared_ptr<Enemy> enemy : m_enemies) {
 		if (enemy) {
@@ -269,5 +268,59 @@ void Game::updateMana() {
     Renderer::getInstance()->drawTexture(m_barre.get(), Vector2<float>(m_barre->getWidth()/2+JeuESIR::screenWidth/10*7, JeuESIR::screenHeight/10*8), Vector2<float>(m_barre->getWidth(), m_barre->getHeight()), 0.f);
     for (int i = 0; i < pourcentage_int; i++) {
        Renderer::getInstance()->drawTexture(m_mana.get(), Vector2<float>(JeuESIR::screenWidth/10*7+7+i, JeuESIR::screenHeight/10*8+6.5), Vector2<float>(m_mana->getWidth(), m_mana->getHeight()), 0.f);
+    }
+}
+
+void Game::gererVagues() {
+	
+    if (m_enemies.empty() && !m_waveInProgress) {
+        m_currentWave++;
+        m_waveChrono = 0.0f; 
+        m_waveInProgress = true;
+    }
+
+    if (m_waveInProgress) {
+
+		loadGame("assets/maps/map.txt");
+
+        m_waveChrono += Timer::dt(); 
+        
+        if (m_currentWave == 1) {
+            static bool s1 = false, s2 = false, s3 = false;
+            
+            if (m_waveChrono >= 0.2f && !s1) {
+                loadEnemy(Vector2<float>(100, 100), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "V1_E1");
+                s1 = true;
+            }
+            if (m_waveChrono >= 0.4f && !s2) {
+                loadEnemy(Vector2<float>(75, 75), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "V1_E2");
+                s2 = true;
+            }
+            if (m_waveChrono >= 0.6f && !s3) {
+                loadEnemy(Vector2<float>(125, 125), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "V1_E3");
+                s3 = true;
+                m_waveInProgress = false; 
+                s1 = s2 = s3 = false;   
+            }
+        }
+        else if (m_currentWave == 2) {
+
+			loadGame("assets/maps/map2.txt");
+
+            static bool s1 = false, s2 = false;
+
+            if (m_waveChrono >= 1.0f && !s1) {
+                loadEnemy(Vector2<float>(100, 300), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "V2_E1");
+                loadEnemy(Vector2<float>(600, 300), Vector2<float>(50, 50), "assets/enemy/Mechant.png", "V2_E2");
+                s1 = true;
+            }
+            if (m_waveChrono >= 4.0f && !s2) {
+
+                loadBoss(Vector2<float>(400, 50), Vector2<float>(100, 100), "assets/enemy/monster1_1.png", "BossV2");
+                s2 = true;
+                m_waveInProgress = false; 
+                s1 = s2 = false;
+            }
+        }
     }
 }

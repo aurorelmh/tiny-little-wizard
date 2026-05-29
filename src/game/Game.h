@@ -31,6 +31,9 @@ private :
 	std::shared_ptr<Texture> m_mana;
 
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
+	float m_waveChrono = 0.0f;
+	int m_currentWave = 0;
+    bool m_waveInProgress = false;
 
 public : 
     /// <summary>
@@ -61,7 +64,7 @@ private :
 	/// Charge la carte du jeu
 	/// </summary>
 	/// <param name="width">nom et chemin du fichier contenant la carte du jeu.</param>
-	void loadGame(const std::string & filename = "assets/maps/map2.txt");
+	void loadGame(const std::string & filename = "assets/maps/map.txt");
 	/// <summary>
 	/// Charge lles caractéristique du personnage.
 	/// </summary>
@@ -114,6 +117,7 @@ private :
 
 	void updateMana();
 
+	void gererVagues();
 };
 
 #endif //_GAME_H
