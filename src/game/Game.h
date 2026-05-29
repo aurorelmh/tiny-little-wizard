@@ -12,6 +12,7 @@
 #include "../competence/Heal.h"
 #include "../competence/Shield.h"
 #include "../config.h"
+#include <SDL2/SDL_mixer.h>
 
 /// <summary>
 /// Classe représentant la gestion du jeu
@@ -39,6 +40,9 @@ private :
 	std::shared_ptr<Texture> m_choosecapa;
 	std::shared_ptr<Texture> m_card; 
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
+
+	Mix_Music* m_music;
+
 	float m_waveChrono = 0.0f;
 	int m_currentWave = 0;
     bool m_waveInProgress = false;

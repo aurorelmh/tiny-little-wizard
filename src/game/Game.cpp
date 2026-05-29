@@ -32,6 +32,31 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	m_choosecapa = TextureManager::getInstance()->loadTexture("assets/maps/fond_skills.png", "ChooseCapa");
 	m_card = TextureManager::getInstance()->loadTexture("assets/player/card2.png", "CarteCapa"); 
 
+	if (SDL_Init(SDL_INIT_AUDIO) < 0) {
+        SDL_Log("SDL init failed: %s", SDL_GetError());
+    }
+
+    // 2. Initialize Mixer (supports MP3/OGG)
+    int flags = MIX_INIT_MP3 | MIX_INIT_OGG;
+    if ((Mix_Init(flags) & flags) != flags) {
+        SDL_Log("Mixer init failed: %s", Mix_GetError());
+    }
+
+    // 3. Open Audio Device
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+        SDL_Log("Mixer OpenAudio failed: %s", Mix_GetError());
+    }
+
+    // 4. Load and Play Music
+    m_music = Mix_LoadMUS("assets/music.mp3");
+    if (!m_music) {
+        SDL_Log("Failed to load music: %s", Mix_GetError());
+    }
+
+    // Play music infinitely (-1), or specific times (0, 1, etc.)
+    Mix_PlayMusic(m_music, -1);
+
+
 }
 
 void Game::loadGame(const std::string & filename){
@@ -267,6 +292,10 @@ void Game::render() {
 }
 
 void Game::endGame() {
+	Mix_FreeMusic(m_music);
+    Mix_CloseAudio();
+    Mix_Quit();
+    SDL_Quit();
 	std::cout << "Shutting down renderer..." << std::endl;
 	Renderer::finalize();
 	std::cout << "Shutting down SDL" << std::endl;
@@ -487,6 +516,7 @@ void Game::loopGameOver() {
 
 	handleEvent_GameOver();
 	Renderer::getInstance()->render();
+}
 void Game::gererVagues() {
 	
     if (m_enemies.empty() && !m_waveInProgress) {

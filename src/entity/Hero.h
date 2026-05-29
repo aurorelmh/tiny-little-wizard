@@ -176,6 +176,4 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             return m_competences[i];
         }
 };
-
-};
 #endif

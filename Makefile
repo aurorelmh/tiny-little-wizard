@@ -18,7 +18,7 @@ TARGET = $(BIN_DIR)/game
 
 #Options liaison- SDL
 SDL2_CFLAGS = $(shell sdl2-config --cflags)
-SDL2_LDFLAGS = $(shell sdl2-config --libs) -lSDL2_image -lSDL2_ttf -lSDL2_gfx
+SDL2_LDFLAGS = $(shell sdl2-config --libs) -lSDL2_image -lSDL2_ttf -lSDL2_gfx -lSDL2_mixer
 
 #Règles 
 all: $(TARGET)
