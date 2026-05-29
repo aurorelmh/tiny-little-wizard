@@ -40,6 +40,9 @@ private :
 	std::shared_ptr<Texture> m_choosecapa;
 	std::shared_ptr<Texture> m_card; 
 	std::shared_ptr<Texture> m_start;
+	std::shared_ptr<Texture> m_wizard_left;
+	std::shared_ptr<Texture> m_wizard_right;
+	std::shared_ptr<Texture> m_wizard_top;
 
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
 

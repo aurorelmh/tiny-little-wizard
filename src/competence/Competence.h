@@ -19,11 +19,12 @@ class Competence {
         int m_cout;
         int m_level = 1;
         const int m_level_max = 5;
-        std::string m_icon = "assets/player/fireball.png";
-        std::string m_nameEntity ="Capa"; 
+        std::string m_icon;
+        std::string m_nameEntity; 
 
     public:
         Competence(Hero* user, const std::string& description, int cout);
+        Competence(Hero* user, const std::string& description, int cout, std::string icon, std::string nameEntity);
 
         virtual ~Competence() {}
 

@@ -13,7 +13,7 @@ class Shield : public Competence, public Entity {
     public:
         Shield(Hero* user, int cout, const Vector2<float>& size, int nbPV) : 
             Entity(user->getPosition(), size, "assets/player/shield.png", "Shield", Entity::neutral),
-            Competence(user, "Bouclie Protecteur", cout), m_size(size), m_nbPV(nbPV), m_owner(user) {
+            Competence(user, "Bouclie Protecteur", cout, "assets/player/shield_icon.png", "ShieldIcon"), m_size(size), m_nbPV(nbPV), m_owner(user) {
             m_description = "Génère un bouclier. PV du bouclier: "+ std::to_string(m_nbPV);
         }
 

@@ -71,6 +71,8 @@ public :
     std::string getNameEntity() const { return m_nameEntity; }
 
     virtual void takeDamage(int amount) = 0;
+
+    void setTexture(std::shared_ptr<Texture> texture) { m_texture = texture; }
 };
 
 #endif //_ENTITY_H

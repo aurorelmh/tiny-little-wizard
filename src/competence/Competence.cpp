@@ -5,6 +5,8 @@
 
 Competence::Competence(Hero* user, const std::string& description, int cout) : m_user(user), m_description(description), m_cout(cout) {}
 
+Competence::Competence(Hero* user, const std::string& description, int cout, std::string icon, std::string nameEntity) : m_user(user), m_description(description), m_cout(cout), m_icon(icon), m_nameEntity(nameEntity) {}
+
 std::vector<Competence*> Competence::generateRandomChoices(Hero* user) {
     std::vector<Competence*> v;
     v.push_back(new FireBall(user, 10, Vector2<float>(20.0f, 20.0f), 25));

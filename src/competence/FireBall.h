@@ -12,7 +12,7 @@ class FireBall : public Competence {
 
     public:
         FireBall(Hero* user, int cout, const Vector2<float>& size, int degats) : 
-        Competence(user, "Boule de Feu", cout), m_size(size), m_degats(degats) {
+        Competence(user, "Boule de Feu", cout, "assets/player/fireball_icon.png", "FireBallIcon"), m_size(size), m_degats(degats) {
             m_description = "Tire une boule de Feu. Projets Rectilignes. Dégats infligés: "+ std::to_string(m_degats); 
         }
 

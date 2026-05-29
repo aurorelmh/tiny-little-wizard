@@ -10,7 +10,7 @@ class Heal : public Competence {
 
     public:
         Heal(Hero* user, int cout, float ratio) : 
-        Competence(user, "Soin Magique", cout), m_ratio(ratio) {
+        Competence(user, "Soin Magique", cout, "assets/player/heal_icon.png", "HealIcon"), m_ratio(ratio) {
             m_description = "Capacité magique qui permet de se soigner de "+ std::to_string((int)(m_ratio*100)) + "%";
         }
 

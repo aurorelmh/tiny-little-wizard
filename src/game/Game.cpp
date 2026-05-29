@@ -23,7 +23,7 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	}
     Renderer::initialize(width, height);
     Theme::loadTextureMap();
-	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/back_right_wizard.png", "Player");
+	loadHero(Vector2<float>(JeuESIR::screenWidth/2, JeuESIR::screenHeight/2), Vector2<float>(20, 20), "assets/player/back_right_wizard.png", "Player");
 	m_barre = TextureManager::getInstance()->loadTexture("assets/player/barre.png", "Barre");
     m_vie = TextureManager::getInstance()->loadTexture("assets/player/rouge.png", "Vie");
 	m_mana = TextureManager::getInstance()->loadTexture("assets/player/bleu.png", "Mana");
@@ -32,6 +32,9 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	m_choosecapa = TextureManager::getInstance()->loadTexture("assets/maps/fond_skills.png", "ChooseCapa");
 	m_card = TextureManager::getInstance()->loadTexture("assets/player/card2.png", "CarteCapa"); 
 	m_start = TextureManager::getInstance()->loadTexture("assets/maps/start.png", "Start"); 
+	m_wizard_left = TextureManager::getInstance()->loadTexture("assets/player/front_left_wizard.png", "Left"); 
+	m_wizard_right = TextureManager::getInstance()->loadTexture("assets/player/front_right_wizard.png", "Right"); 
+	m_wizard_top = TextureManager::getInstance()->loadTexture("assets/player/back_right_wizard.png", "Top"); 
 
 	if (SDL_Init(SDL_INIT_AUDIO) < 0) {
         SDL_Log("SDL init failed: %s", SDL_GetError());
@@ -155,14 +158,17 @@ void Game::handleEvent()
 			case SDLK_RIGHT:
 				std::cout << "Right down" << ::std::endl;
 				m_hero->setRightPressed(true);
+				m_hero->setTexture(m_wizard_right);
 				break;
 			case SDLK_LEFT:
 				std::cout << "Left down" << ::std::endl;
 				m_hero->setLeftPressed(true);
+				m_hero->setTexture(m_wizard_left);
 				break;
 			case SDLK_UP:
 				std::cout << "Up down" << ::std::endl;
 				m_hero->setUpPressed(true);
+				m_hero->setTexture(m_wizard_top);
 				break;
 			case SDLK_DOWN:
 				std::cout << "Down down" << ::std::endl;
@@ -425,12 +431,9 @@ void Game::handleEvent_slot(Competence * competence) {
 
 
 void Game::loopStart() {
-	while (m_gameState == GameState::START) {
-		Renderer::getInstance()->drawTexture(m_start.get(), Vector2<float>(m_start->getWidth()/2, m_start->getHeight()/2), Vector2<float>(m_start->getWidth(), m_start->getHeight()), 0.f);
-
-		handleEvent_start();
-		Renderer::getInstance()->render();
-	}
+	Renderer::getInstance()->drawTexture(m_start.get(), Vector2<float>(m_start->getWidth()/2, m_start->getHeight()/2), Vector2<float>(m_start->getWidth(), m_start->getHeight()), 0.f);
+	handleEvent_start();
+	Renderer::getInstance()->render();
 }
 void Game::handleEvent_start() {
 	SDL_Event event;
@@ -472,7 +475,7 @@ Competence * Game::loopChoixCapacite() {
 	for (int i = 0; i<3; i ++) {
 		Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1), JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
 		std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_competences[i]->getFilename(), m_competences[i]->getNameEntity());
-		Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1), JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
+		Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1)+7, JeuESIR::screenHeight-m_card->getHeight()/4*3+20), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
 	}
 
 	Renderer::getInstance()->render();
@@ -506,7 +509,7 @@ void Game::loopChoixSlot(Competence * competence) {
 		for (int i = 0; i<5; i ++) {
 			Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1), JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
 			std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_hero->getCompetence(i)->getFilename(), m_hero->getCompetence(i)->getNameEntity());
-			Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1), JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
+			Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1)+7, JeuESIR::screenHeight-m_card->getHeight()/4*3+20), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
 		}
 
 		handleEvent_slot(competence);
