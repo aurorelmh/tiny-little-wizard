@@ -53,12 +53,11 @@ void Entity::makeBox(bool perception) {
 	}
 }
 
-
 std::vector<Entity*> Entity::perceive() {
 	std::vector<Entity*> result;
 	for (auto it = s_contenant.begin(), end = s_contenant.end(); it != end; ++it) {
 		Entity * current = dynamic_cast<Entity*>(*it);
-		if (current != this && current != nullptr && current->m_camp != this->m_camp) {
+		if (current != this && current != nullptr && current->getCamp() != this->getCamp()) {
 			// if (((x_min de ent dans range x de zone) OU (x_max de ent dans range x de zone)) ET ((y_min de nt dans range y de zone) OU (y_max de ent dans range y de zone)))
 			if(((m_box[0] <= m_box_perception[0] && m_box_perception[0] <= m_box[2]) || (m_box[0] <= m_box_perception[2] && m_box_perception[2] <= m_box[2])) && ((m_box[1] <= m_box_perception[1] && m_box_perception[1] <= m_box[3]) || (m_box[1] <= m_box_perception[3] && m_box_perception[3] <= m_box[3]))) {
 				result.push_back(current);

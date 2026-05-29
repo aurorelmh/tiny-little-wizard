@@ -52,9 +52,9 @@ void Game::loadBoss(const Vector2<float>& position, const Vector2<float>& size, 
     auto boss = std::make_shared<Boss>(position, size, filename, nameEntity);
     m_enemies.push_back(boss);
 }
+
 void Game::gameLoop()
 {
-
 	//// The main event loop
 	while (m_gameState != GameState::EXIT)
 	{
@@ -74,7 +74,6 @@ void Game::gameLoop()
 		if(TICKS_PER_FRAME > frameTime) {
 			SDL_Delay( TICKS_PER_FRAME - frameTime);
 		}
-
 	}
 }
 
@@ -192,7 +191,6 @@ void Game::handleEvent()
 			break;
 		}
 	}
-
 }
 
 void Game::update()
@@ -271,3 +269,4 @@ void Game::updateMana() {
        Renderer::getInstance()->drawTexture(m_mana.get(), Vector2<float>(JeuESIR::screenWidth/10*7+7+i, JeuESIR::screenHeight/10*8+6.5), Vector2<float>(m_mana->getWidth(), m_mana->getHeight()), 0.f);
     }
 }
+
