@@ -45,7 +45,9 @@ public :
     const Vector2<float>& getPosition();
     const Vector2<float>& getSize();
     const std::vector<float> getBox();
-    void makeBox(std::vector<float> * res, bool perception = false);
+    const Entity::Camps getCamp();
+
+    void makeBox(bool perception = false);
 
     /// <summary>
 	/// Permet de charger la texutre et de l'associer à l'entité.
@@ -70,6 +72,7 @@ public :
 
     std::string getNameEntity() const { return m_nameEntity; }
 
+    virtual void takeDamage(int amount) = 0;
 };
 
 #endif //_ENTITY_H

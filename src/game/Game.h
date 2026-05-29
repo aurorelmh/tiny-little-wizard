@@ -4,6 +4,7 @@
 #include "Map.h"
 #include "../utils/Timer.h"
 #include "../entity/Hero.h"
+#include "../entity/Boss.h"
 #include "../entity/Enemy.h"
 #include "../entity/ProjectileRectiligne.h"
 #include "../entity/ProjectileVise.h"
@@ -38,6 +39,9 @@ private :
 	std::shared_ptr<Texture> m_choosecapa;
 	std::shared_ptr<Texture> m_card; 
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
+	float m_waveChrono = 0.0f;
+	int m_currentWave = 0;
+    bool m_waveInProgress = false;
 
 public : 
     /// <summary>
@@ -68,7 +72,7 @@ private :
 	/// Charge la carte du jeu
 	/// </summary>
 	/// <param name="width">nom et chemin du fichier contenant la carte du jeu.</param>
-	void loadGame(const std::string & filename = "assets/maps/map2.txt");
+	void loadGame(const std::string & filename = "assets/maps/map.txt");
 	/// <summary>
 	/// Charge lles caractéristique du personnage.
 	/// </summary>
@@ -85,6 +89,14 @@ private :
     /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
     /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
 	void loadEnemy(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity);
+	/// <summary>
+	/// Charge lles caractéristique du personnage.
+	/// </summary>
+	/// <param name="position">Position dans le monde.</param>
+    /// <param name="size">Taille (largeur et hauteur) de l'entité.</param>
+    /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
+    /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
+	void loadBoss(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity);
 
     /// <summary>
 	/// Boucle principale du jeu, permet de gérer toutes les "tapes d'un tour de jeu.
@@ -125,6 +137,7 @@ private :
 
 	void handleEvent_GameOver();
 
+	void gererVagues();
 };
 
 #endif //_GAME_H

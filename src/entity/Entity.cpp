@@ -6,11 +6,11 @@
 std::set<Entity*> Entity::s_contenant = std::set<Entity*>();
 
 Entity::Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, float m_perception, Camps camp):
-    m_position(position), m_size(size), m_nameEntity(nameEntity), m_perception(m_perception), m_camp(camp), m_status(alive){
+    m_position(position), m_size(size), m_nameEntity(nameEntity), m_camp(camp), m_status(alive){
         loadTexture(filename, m_nameEntity);
         s_contenant.insert(this);
-		makeBox(&m_box);
-		makeBox(&m_box_perception, true);
+		makeBox();
+		makeBox(true);
 }
 
 Entity::~Entity(){}
@@ -27,31 +27,38 @@ const std::vector<float> Entity::getBox() {
 	return m_box;
 }
 
-void Entity::makeBox(std::vector<float> * res, bool perception) {
+const Entity::Camps Entity::getCamp() {
+	return m_camp;
+}
+
+void Entity::makeBox(bool perception) {
 	if(perception) {
 		Vector2<float> v_perception(m_perception,m_perception);
 		Vector2<float> v_min(m_position - (m_size + v_perception));
 		Vector2<float> v_max(m_position + (m_size + v_perception));
-		res->push_back(v_min[0]);
-		res->push_back(v_min[1]);
-		res->push_back(v_max[0]);
-		res->push_back(v_max[1]);
+		m_box_perception.clear();
+		m_box_perception.push_back(v_min[0]);
+		m_box_perception.push_back(v_min[1]);
+		m_box_perception.push_back(v_max[0]);
+		m_box_perception.push_back(v_max[1]);
 	}
 	else {
 		Vector2<float> v_min(m_position - m_size);
 		Vector2<float> v_max(m_position + m_size);
-		res->push_back(v_min[0]);
-		res->push_back(v_min[1]);
-		res->push_back(v_max[0]);
-		res->push_back(v_max[1]);
+		m_box.clear();
+		m_box.push_back(v_min[0]);
+		m_box.push_back(v_min[1]);
+		m_box.push_back(v_max[0]);
+		m_box.push_back(v_max[1]);
 	}
 }
+
 
 std::vector<Entity*> Entity::perceive() {
 	std::vector<Entity*> result;
 	for (auto it = s_contenant.begin(), end = s_contenant.end(); it != end; ++it) {
 		Entity * current = dynamic_cast<Entity*>(*it);
-		if (current != nullptr) {
+		if (current != this && current != nullptr && current->m_camp != this->m_camp) {
 			// if (((x_min de ent dans range x de zone) OU (x_max de ent dans range x de zone)) ET ((y_min de nt dans range y de zone) OU (y_max de ent dans range y de zone)))
 			if(((m_box[0] <= m_box_perception[0] && m_box_perception[0] <= m_box[2]) || (m_box[0] <= m_box_perception[2] && m_box_perception[2] <= m_box[2])) && ((m_box[1] <= m_box_perception[1] && m_box_perception[1] <= m_box[3]) || (m_box[1] <= m_box_perception[3] && m_box_perception[3] <= m_box[3]))) {
 				result.push_back(current);
