@@ -23,6 +23,10 @@ const Vector2<float> & Entity::getSize() {
     return m_size;
 }
 
+const std::vector<float> Entity::getBox() {
+	return m_box;
+}
+
 void Entity::makeBox(std::vector<float> * res, bool perception) {
 	if(perception) {
 		Vector2<float> v_perception(m_perception,m_perception);

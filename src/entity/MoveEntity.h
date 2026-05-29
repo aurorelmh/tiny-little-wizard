@@ -4,6 +4,7 @@
 #include "Entity.h"
 #include "../utils/MathUtils.h"
 #include "../utils/Timer.h"
+#include "../config.h"
 #include <iostream>
 
 /// <summary>
@@ -28,18 +29,37 @@ public :
 bool canMove(Vector2<float> & v) {
         std::vector<Entity*> elements = perceive();
         if(!elements.empty()) {
+            std::cout << "OK ";
             auto it = elements.begin();
             auto end = elements.end();
             while(it != end) {
                 Vector2<float> dir = this->getPosition().direction((*it)->getPosition());
-                if(dir == v || Vector2<float>(dir[0], 0) == v || Vector2<float>(0, dir[1]) == v) {
-                    break;
+                if(((*it)->getPosition()[0] <= m_box[0]) && (m_box[0] <= (*it)->getBox()[2])) {
+                    if(dir[0] < 0) {
+                        break;
+                    }
+                }
+                if(((*it)->getBox()[0] <= m_box[2]) && (m_box[2] <= (*it)->getPosition()[0])) {
+                    if(dir[0] > 0) {
+                        break;
+                    }
+                }
+                if(((*it)->getPosition()[1] <= m_box[1]) && (m_box[1] <= (*it)->getBox()[3])) {
+                    if(dir[1] < 0) {
+                        break;
+                    }
+                }
+                if(((*it)->getBox()[1] <= m_box[3]) && (m_box[3] <= (*it)->getPosition()[1])) {
+                    if(dir[1] > 0) {
+                        break;
+                    }       
                 }
             }
             if(it == end) {
                 return true;
             }
         }
+        
         if(JeuESIR::originalTileWidth < m_position[0] && m_position[0] < JeuESIR::screenWidth - JeuESIR::originalTileWidth && JeuESIR::originalTileHeight < m_position[1] && m_position[1] < JeuESIR::screenHeight - JeuESIR::originalTileHeight) {
             return true;
         }

@@ -44,6 +44,7 @@ public :
 
     const Vector2<float>& getPosition();
     const Vector2<float>& getSize();
+    const std::vector<float> getBox();
     void makeBox(std::vector<float> * res, bool perception = false);
 
     /// <summary>
