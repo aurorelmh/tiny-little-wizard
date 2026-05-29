@@ -4,7 +4,7 @@
 
 #include <iostream>
 
-Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::PLAY) {
+Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::START) {
     initGame(width, height);
     loadGame();
 }
@@ -23,7 +23,7 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	}
     Renderer::initialize(width, height);
     Theme::loadTextureMap();
-	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
+	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/back_right_wizard.png", "Player");
 	m_barre = TextureManager::getInstance()->loadTexture("assets/player/barre.png", "Barre");
     m_vie = TextureManager::getInstance()->loadTexture("assets/player/rouge.png", "Vie");
 	m_mana = TextureManager::getInstance()->loadTexture("assets/player/bleu.png", "Mana");
@@ -31,6 +31,7 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	m_gameover2 = TextureManager::getInstance()->loadTexture("assets/maps/game_over2.png", "GameOver2");
 	m_choosecapa = TextureManager::getInstance()->loadTexture("assets/maps/fond_skills.png", "ChooseCapa");
 	m_card = TextureManager::getInstance()->loadTexture("assets/player/card2.png", "CarteCapa"); 
+	m_start = TextureManager::getInstance()->loadTexture("assets/maps/start.png", "Start"); 
 
 	if (SDL_Init(SDL_INIT_AUDIO) < 0) {
         SDL_Log("SDL init failed: %s", SDL_GetError());
@@ -87,6 +88,10 @@ void Game::gameLoop()
 		Timer::getInstance().start();
 
 		switch(m_gameState) {
+
+			case GameState::START:
+			loopStart();
+			break;
 
 			case GameState::PLAY:
 			handleEvent();
@@ -418,6 +423,41 @@ void Game::handleEvent_slot(Competence * competence) {
 		}
 	}
 }
+
+
+void Game::loopStart() {
+	while (m_gameState == GameState::START) {
+		Renderer::getInstance()->drawTexture(m_start.get(), Vector2<float>(m_start->getWidth()/2, m_start->getHeight()/2), Vector2<float>(m_start->getWidth(), m_start->getHeight()), 0.f);
+
+		handleEvent_start();
+		Renderer::getInstance()->render();
+	}
+}
+void Game::handleEvent_start() {
+	SDL_Event event;
+	
+	while (SDL_PollEvent(&event)) {
+		switch (event.type)
+		{
+		case SDL_QUIT:
+			std::cout << "Exit signal detected" << ::std::endl;
+			m_gameState = GameState::EXIT;
+			break;
+		case SDL_KEYDOWN:
+			switch (event.key.keysym.sym)
+			{
+			case 'q':
+				std::cout << "Exit signal detected" << ::std::endl;
+				m_gameState = GameState::EXIT;
+				break;
+			case 'p':
+				m_gameState = GameState::PLAY;
+				break;
+			}
+		}
+	}
+}
+
 
 Competence * Game::loopChoixCapacite() {
 

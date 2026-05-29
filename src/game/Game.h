@@ -21,7 +21,7 @@ class Game {
 
 private :
 
-	enum class GameState { PLAY, EXIT, DEAD, CHOICE_CAPA, CHOICE_SLOT};
+	enum class GameState { PLAY, EXIT, DEAD, CHOICE_CAPA, CHOICE_SLOT, START};
 
 	int m_i=0;
 
@@ -39,6 +39,8 @@ private :
 	std::shared_ptr<Texture> m_gameover2;
 	std::shared_ptr<Texture> m_choosecapa;
 	std::shared_ptr<Texture> m_card; 
+	std::shared_ptr<Texture> m_start;
+
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
 
 	Mix_Music* m_music;
@@ -138,6 +140,10 @@ private :
 	void handleEvent_slot(Competence * competence);
 
 	void loopGameOver();
+
+	void loopStart();
+
+	void handleEvent_start();
 
 	void handleEvent_GameOver();
 
