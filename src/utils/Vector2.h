@@ -170,6 +170,10 @@ public:
 	{
 		return Vector2(cos(angle)*m_coordinates[0] - sin(angle)*m_coordinates[1], sin(angle)*m_coordinates[0] + cos(angle)*m_coordinates[1]);
 	}
+
+	float length() const {
+		return std::sqrt(m_coordinates[0] * m_coordinates[0] + m_coordinates[1] * m_coordinates[1]);
+	}
 		
 	/// <summary>
 	/// Computes the distance between two points which coordinates are this vector and the provided one.

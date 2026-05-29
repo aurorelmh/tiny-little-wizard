@@ -154,14 +154,6 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             return m_status == alive;
         }
 
-        /*
-        // Gestion Attack
-        virtual void shoot() override {
-            int vitesseProjectileDynamique = 4 * m_level;
-            AttackEnttity::shoot("balle_hero.png", "ProjectileHero", v_dynamique);
-        }
-        */
-
         bool canUseMana(int cout) const {
             return m_mana >= cout;
         }
@@ -176,6 +168,6 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
 
         int getMana() { return m_mana; }
         int getManaMax() { return m_mana_max; }
-};
 
+};
 #endif
