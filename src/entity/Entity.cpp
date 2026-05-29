@@ -9,8 +9,8 @@ Entity::Entity(const Vector2<float>& position, const Vector2<float>& size, const
     m_position(position), m_size(size), m_nameEntity(nameEntity), m_perception(m_perception), m_camp(camp), m_status(alive){
         loadTexture(filename, m_nameEntity);
         s_contenant.insert(this);
-		makeBox(&m_box);
-		makeBox(&m_box_perception, true);
+		makeBox();
+		makeBox(true);
 }
 
 Entity::~Entity(){}
@@ -27,25 +27,28 @@ const std::vector<float> Entity::getBox() {
 	return m_box;
 }
 
-void Entity::makeBox(std::vector<float> * res, bool perception) {
+void Entity::makeBox(bool perception) {
 	if(perception) {
 		Vector2<float> v_perception(m_perception,m_perception);
 		Vector2<float> v_min(m_position - (m_size + v_perception));
 		Vector2<float> v_max(m_position + (m_size + v_perception));
-		res->push_back(v_min[0]);
-		res->push_back(v_min[1]);
-		res->push_back(v_max[0]);
-		res->push_back(v_max[1]);
+		m_box_perception.clear();
+		m_box_perception.push_back(v_min[0]);
+		m_box_perception.push_back(v_min[1]);
+		m_box_perception.push_back(v_max[0]);
+		m_box_perception.push_back(v_max[1]);
 	}
 	else {
 		Vector2<float> v_min(m_position - m_size);
 		Vector2<float> v_max(m_position + m_size);
-		res->push_back(v_min[0]);
-		res->push_back(v_min[1]);
-		res->push_back(v_max[0]);
-		res->push_back(v_max[1]);
+		m_box.clear();
+		m_box.push_back(v_min[0]);
+		m_box.push_back(v_min[1]);
+		m_box.push_back(v_max[0]);
+		m_box.push_back(v_max[1]);
 	}
 }
+
 
 std::vector<Entity*> Entity::perceive() {
 	std::vector<Entity*> result;

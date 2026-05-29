@@ -45,7 +45,7 @@ public :
     const Vector2<float>& getPosition();
     const Vector2<float>& getSize();
     const std::vector<float> getBox();
-    void makeBox(std::vector<float> * res, bool perception = false);
+    void makeBox(bool perception = false);
 
     /// <summary>
 	/// Permet de charger la texutre et de l'associer à l'entité.
