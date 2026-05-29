@@ -19,9 +19,12 @@ public:
 protected:
 
     Vector2<float> m_position;          //Position de l'entité dans le monde
-    Vector2<float> m_size;              //Taille (width-height) de l'entie
+    Vector2<float> m_size;              //Taille (width-height) de l'entite
     std::shared_ptr<Texture> m_texture; //Texture associé à l'entité
     std::string m_nameEntity;           //Nom de l'entité dans la liste
+    float m_perception;
+    std::vector<float> m_box;
+    std::vector<float> m_box_perception;
     Camps m_camp;
     Status m_status;
 
@@ -33,7 +36,7 @@ public :
     /// <param name="size">Taille (largeur et hauteur) de l'entité.</param>
     /// <param name="filename">nom et chemin du fichier contenant la texture.</param>
     /// <param name="nameEntity">Nom donné à l'entité pour l'associer à la texture</param>
-    Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, Camps camp=neutral);
+    Entity(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity, float m_perception, Camps camp=neutral);
 
     /// <summary>
 	/// Destucteur de l'entité.
@@ -41,6 +44,8 @@ public :
     virtual ~Entity();
 
     const Vector2<float>& getPosition();
+    const Vector2<float>& getSize();
+    void makeBox(std::vector<float> * res, bool perception = false);
 
     /// <summary>
 	/// Permet de charger la texutre et de l'associer à l'entité.
@@ -58,6 +63,8 @@ public :
 	/// Affichage de l'entité dans la fenêtre du jeu.
 	/// </summary>
     virtual void render();
+
+    std::vector<Entity*> perceive();
 
     void isDead();
 

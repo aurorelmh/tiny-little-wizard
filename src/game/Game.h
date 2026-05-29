@@ -36,8 +36,6 @@ public :
 	/// </summary>
 	void run();
 
-	static shared_ptr<Map> & getMap();
-
 private : 
 
 	/// <summary>

@@ -24,7 +24,7 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
 
     public :
         Hero(const Vector2<float>& position, const Vector2<float>& size, const std::string &filename, const std::string &nameEntity) : 
-            Entity(position, size, filename, nameEntity, Entity::Camps::hero),
+            Entity(position, size, filename, nameEntity, 25.5, Entity::Camps::hero),
             PVEntity(position, size, filename, nameEntity, Entity::Camps::hero, 500),     
             MoveEntity(position, size, filename, nameEntity, Entity::Camps::hero, 1),   
             AttackEntity(position, size, filename, nameEntity, Entity::Camps::hero) {

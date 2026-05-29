@@ -16,10 +16,6 @@ void Game::run() {
 	endGame();
 }
 
-shared_ptr<Map> & Game::getMap() {
-		return m_map;
-	}
-
 void Game::initGame(unsigned int width, unsigned int height) {
     // 1 - Initialization of SDL
 	if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_EVENTS) != 0) {
@@ -30,7 +26,7 @@ void Game::initGame(unsigned int width, unsigned int height) {
     //Load Texture
     Theme::loadTextureMap();
 	//Load Hero
-	loadHero(Vector2<float>(50, 50), Vector2<float>(20, 20), "assets/player/p1_walk01.png", "SuperHero");
+	loadHero(Vector2<float>(50, 50), Vector2<float>(20.1, 20.1), "assets/player/p1_walk01.png", "SuperHero");
 
 }
 

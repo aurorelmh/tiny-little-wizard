@@ -4,6 +4,7 @@
 #include "Entity.h"
 #include "../utils/MathUtils.h"
 #include "../utils/Timer.h"
+#include <iostream> 
 
 /// <summary>
 /// Classe représentant une entité qui peut se déplacer
@@ -26,7 +27,7 @@ public :
 
     bool canMove(Vector2<float> & v) {
         std::vector<Entity*> elements = perceive();
-        if(elements) {
+        if(!elements.empty()) {
             auto it = elements.begin();
             auto end = elements.end();
             while(it != end) {
@@ -39,27 +40,52 @@ public :
                 return true;
             }
         }
+        if(JeuESIR::originalTileWidth < m_position[0] && m_position[0] < JeuESIR::screenWidth - JeuESIR::originalTileWidth && JeuESIR::originalTileHeight < m_position[1] && m_position[1] < JeuESIR::screenHeight - JeuESIR::originalTileHeight) {
+            return true;
+        }
+        else {
+            if(m_position[0] <= JeuESIR::originalTileWidth) {
+                return v[0] >= 0;
+            }
+            if(m_position[0] >= JeuESIR::screenWidth - JeuESIR::originalTileWidth) {
+                return v[0] <= 0;
+            }
+            if(m_position[1] <= JeuESIR::originalTileHeight) {
+                return v[1] >= 0;
+            }
+            if(m_position[1] >= JeuESIR::screenHeight - JeuESIR::originalTileHeight) {
+                return v[1] <= 0;
+            }
+        }
         return false;
     }
 
     void goLeft() {
         Vector2<float> v = Vector2<float>(-1.0f, 0.0f);
-        m_position = m_position + Vector2<float>(canMove(v)) * v * (m_speed*pixel_scale) * Timer::dt();
+        if(canMove(v)) {
+            m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        }
     }
 
     void goRight() {
         Vector2<float> v = Vector2<float>(1.0f, 0.0f);
-        m_position = m_position + Vector2<float>(canMove(v)) * v * (m_speed*pixel_scale) * Timer::dt();
+        if(canMove(v)) {
+            m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        }
     }
 
     void goUp() {
         Vector2<float> v = Vector2<float>(0.0f, -1.0f);
-        m_position = m_position + Vector2<float>(canMove(v)) * v * (m_speed*pixel_scale) * Timer::dt();
+        if(canMove(v)) {
+            m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        }
     }
 
     void goDown() {
-        Vector2<float> v = Vector2<float>(0.0f, -1.0f);
-        m_position = m_position + Vector2<float>(canMove(v)) * v * (m_speed*pixel_scale) * Timer::dt();
+        Vector2<float> v = Vector2<float>(0.0f, 1.0f);
+        if(canMove(v)) {
+            m_position = m_position + v * (m_speed*pixel_scale) * Timer::dt();
+        }
     }
 };
 
