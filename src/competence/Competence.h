@@ -12,6 +12,8 @@ class Competence {
         int m_cout;
         int m_level = 1;
         const int m_level_max = 5;
+        std::string m_icon;
+        std::string m_nameEntity; 
 
     public:
         Competence(Hero* user, const std::string& description, int cout) : 
@@ -26,6 +28,9 @@ class Competence {
         };
 
         std::string getName() const { return m_description; }
+
+        std::string getFilename() { return m_icon; }
+        std::string getNameEntity() { return m_nameEntity; }
 };
 
 #endif

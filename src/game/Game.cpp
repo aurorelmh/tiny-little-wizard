@@ -37,6 +37,10 @@ void Game::initGame(unsigned int width, unsigned int height) {
 	m_barre = TextureManager::getInstance()->loadTexture("assets/player/barre.png", "Barre");
     m_vie = TextureManager::getInstance()->loadTexture("assets/player/rouge.png", "Vie");
 	m_mana = TextureManager::getInstance()->loadTexture("assets/player/bleu.png", "Mana");
+	m_gameover = TextureManager::getInstance()->loadTexture("assets/maps/game_over.png", "GameOver");
+	m_gameover2 = TextureManager::getInstance()->loadTexture("assets/maps/game_over2.png", "GameOver2");
+	m_choosecapa = TextureManager::getInstance()->loadTexture("assets/maps/fond_skills.png", "ChooseCapa");
+	m_card = TextureManager::getInstance()->loadTexture("assets/player/card2.png", "CarteCapa"); 
 
 }
 
@@ -54,25 +58,38 @@ void Game::loadHero(const Vector2<float>& position, const Vector2<float>& size, 
 
 void Game::gameLoop()
 {
+	while(m_gameState != GameState::EXIT) {
 
-	//// The main event loop
-	while (m_gameState != GameState::EXIT)
-	{
 		Timer::getInstance().start();
 
-		// 1 - We handle events 
-		handleEvent();
+		switch(m_gameState) {
 
-		// 2 - We update the simulation
-		update();
-		
-		// 3 - We render the scene
-		render();
+			case GameState::PLAY:
+			handleEvent();
+			update();
+			render();
+			break;
 
-		//4 - We limit the frame rate
-		Uint64 frameTime = Timer::getInstance().getTicks();
-		if(TICKS_PER_FRAME > frameTime) {
-			SDL_Delay( TICKS_PER_FRAME - frameTime);
+			case GameState::DEAD:
+			loopGameOver();
+			break;
+
+
+			case GameState::CHOICE_CAPA:
+			loopChoixCapacite();
+			break;
+
+			case GameState::CHOICE_SLOT:
+			break;
+
+			default:
+			break;
+
+			Uint64 frameTime = Timer::getInstance().getTicks();
+			if(TICKS_PER_FRAME > frameTime) {
+				SDL_Delay( TICKS_PER_FRAME - frameTime);
+			}
+
 		}
 
 	}
@@ -95,6 +112,9 @@ void Game::handleEvent()
 			case 'q':
 				std::cout << "Exit signal detected" << ::std::endl;
 				m_gameState = GameState::EXIT;
+				break;
+			case 'd':
+				m_gameState = GameState::DEAD;
 				break;
 			case SDLK_RETURN: 
 				loadGame("assets/maps/map.txt");
@@ -201,6 +221,22 @@ void Game::update()
 	if (!m_hero->isAlive())  {
 		m_gameState = GameState::DEAD;
 	}
+	/*
+	if (m_hero->checkLevelUp() &&  m_gameState!=GameState::DEAD) {
+		
+		Competence * capa = loopChoixCapacite();
+		bool boucle = true;
+		for (int i=0; i<5; i++) {
+			if (m_hero->getCompetence(i)==nullptr && boucle==true) {
+				boucle = false;
+				m_hero->setCompetence(i, capa);
+			}
+		}
+		if (boucle) {
+			loopChoixSlot(capa);
+		}
+	}
+		*/
 }
 
 void Game::render()
@@ -248,4 +284,174 @@ void Game::updateMana() {
     for (int i = 0; i < pourcentage_int; i++) {
        Renderer::getInstance()->drawTexture(m_mana.get(), Vector2<float>(JeuESIR::screenWidth/10*7+7+i, JeuESIR::screenHeight/10*8+6.5), Vector2<float>(m_mana->getWidth(), m_mana->getHeight()), 0.f);
     }
+}
+
+
+
+Competence * Game::handleEvent_capa(std::vector<Competence*>  competences) {
+	SDL_Event event;
+	
+	while (SDL_PollEvent(&event)) {
+		switch (event.type)
+		{
+		case SDL_QUIT:
+			std::cout << "Exit signal detected" << ::std::endl;
+			m_gameState = GameState::EXIT;
+			break;
+		case SDL_KEYDOWN:
+			switch (event.key.keysym.sym)
+			{
+			case 'q':
+				std::cout << "Exit signal detected" << ::std::endl;
+				m_gameState = GameState::EXIT;
+				break;
+			case SDLK_KP_1 :
+				std::cout << "Touche [1] : Choix nouvelle compétence 1" << std::endl;
+				m_gameState = GameState::CHOICE_SLOT;
+				return competences[0];
+				break;
+			case SDLK_KP_2 :
+				std::cout << "Touche [2] : Choix nouvelle compétence 2" << std::endl;
+				m_gameState = GameState::CHOICE_SLOT;
+				return competences[1];
+				break;
+			case SDLK_KP_3 :
+				std::cout << "Touche [3] : Choix nouvelle compétence 3" << std::endl;
+				m_gameState = GameState::CHOICE_SLOT;
+				return competences[2];
+				break;
+
+			case 'e':
+				return nullptr;
+				break;
+			}
+		}
+	}
+}
+void Game::handleEvent_slot(Competence * competence) {
+	
+	SDL_Event event;
+	
+	while (SDL_PollEvent(&event)) {
+		switch (event.type)
+		{
+		case SDL_QUIT:
+			std::cout << "Exit signal detected" << ::std::endl;
+			m_gameState = GameState::EXIT;
+			break;
+		case SDL_KEYDOWN:
+			switch (event.key.keysym.sym)
+			{
+			case 'q':
+				std::cout << "Exit signal detected" << ::std::endl;
+				m_gameState = GameState::EXIT;
+				break;
+			case SDLK_KP_1 :
+				std::cout << "Touche [1] : Choix nouvelle compétence 1" << std::endl;
+				m_hero->setCompetence(0, competence);
+				m_gameState = GameState::PLAY;
+				break;
+			case SDLK_KP_2 :
+				std::cout << "Touche [2] : Choix nouvelle compétence 2" << std::endl;
+				m_hero->setCompetence(1, competence);
+				m_gameState = GameState::PLAY;
+				break;
+			case SDLK_KP_3 :
+				std::cout << "Touche [3] : Choix nouvelle compétence 3" << std::endl;
+				m_hero->setCompetence(2, competence);
+				m_gameState = GameState::PLAY;
+				break;
+			case SDLK_KP_4 :
+				std::cout << "Touche [4] : Choix nouvelle compétence 4" << std::endl;
+				m_hero->setCompetence(3, competence);
+				m_gameState = GameState::PLAY;
+				break;
+			case SDLK_KP_5 :
+				std::cout << "Touche [5] : Choix nouvelle compétence 5" << std::endl;
+				m_hero->setCompetence(4, competence);
+				m_gameState = GameState::PLAY;
+				break;
+			case 'e':
+				break;
+			}
+		}
+	}
+}
+
+Competence * Game::loopChoixCapacite() {
+
+	// Tirage des 3 compétences
+	std::vector<Competence*> m_competences;
+	for (int i=0; i<3; i++) {
+		m_competences.push_back(nullptr);
+	}
+
+	if (m_competences[0]!=nullptr){
+
+		Renderer::getInstance()->drawTexture(m_choosecapa.get(), Vector2<float>(0, 0), Vector2<float>(m_choosecapa->getWidth(), m_choosecapa->getHeight()), 0.f);
+		for (int i = 0; i<3; i ++) {
+			Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
+			std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_competences[i]->getFilename(), m_competences[i]->getNameEntity());
+			Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/4*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
+		}
+		Competence * competence = handleEvent_capa(m_competences);
+		if (competence != nullptr) {
+			return competence;
+		}
+	}
+	Renderer::getInstance()->render();
+}
+void Game::loopChoixSlot(Competence * competence) {
+
+	for (int i = 0; i<5; i ++) {
+		Renderer::getInstance()->drawTexture(m_card.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/2), Vector2<float>(m_card->getWidth(), m_card->getHeight()), 0.f);
+		std::shared_ptr<Texture> texture = TextureManager::getInstance()->loadTexture(m_hero->getCompetence(i)->getFilename(), m_hero->getCompetence(i)->getNameEntity());
+		Renderer::getInstance()->drawTexture(texture.get(), Vector2<float>(JeuESIR::screenWidth/6*(i+1)-m_card->getWidth()/2, JeuESIR::screenHeight-m_card->getHeight()/4*3), Vector2<float>(texture->getWidth(), texture->getHeight()), 0.f);
+	}
+
+	handleEvent_slot(competence);
+	Renderer::getInstance()->render();
+
+}
+void Game::handleEvent_GameOver() {
+	SDL_Event event;
+	
+	while (SDL_PollEvent(&event)) {
+		switch (event.type)
+		{
+		case SDL_QUIT:
+			std::cout << "Exit signal detected" << ::std::endl;
+			m_gameState = GameState::EXIT;
+			break;
+		case SDL_KEYDOWN:
+			switch (event.key.keysym.sym)
+			{
+			case 'q':
+				std::cout << "Exit signal detected" << ::std::endl;
+				m_gameState = GameState::EXIT;
+				break;
+			case 'r':
+				m_gameState = GameState::PLAY;
+				break;
+			}
+		}
+	}
+}
+
+void Game::loopGameOver() {
+
+	Uint32 temps = SDL_GetTicks();
+
+	if (temps % 800 < 400) {
+		Renderer::getInstance()->drawTexture(m_gameover.get(), Vector2<float>(m_gameover->getWidth()/2, m_gameover->getHeight()/2), Vector2<float>(m_gameover->getWidth(), m_gameover->getHeight()), 0.f);
+	} else {
+		Renderer::getInstance()->drawTexture(m_gameover2.get(), Vector2<float>(m_gameover2->getWidth()/2, m_gameover2->getHeight()/2), Vector2<float>(m_gameover2->getWidth(), m_gameover2->getHeight()), 0.f);
+	}
+	m_i++;
+	if (m_i >= TICKS_PER_FRAME*32) {
+		m_i = 0;
+	}
+
+	handleEvent_GameOver();
+	Renderer::getInstance()->render();
 }

@@ -12,7 +12,10 @@ class Game {
 
 private :
 
-	enum class GameState { PLAY, EXIT, DEAD };
+	enum class GameState { PLAY, EXIT, DEAD, CHOICE_CAPA, CHOICE_SLOT};
+
+	int m_i=0;
+
 	GameState m_gameState;			//Etat du jeu
 
     std::shared_ptr<Map> m_map;		//Carte du jeu
@@ -22,6 +25,11 @@ private :
 	std::shared_ptr<Texture> m_barre;
     std::shared_ptr<Texture> m_vie;
 	std::shared_ptr<Texture> m_mana;
+
+	std::shared_ptr<Texture> m_gameover;
+	std::shared_ptr<Texture> m_gameover2;
+	std::shared_ptr<Texture> m_choosecapa;
+	std::shared_ptr<Texture> m_card; 
 
 public : 
     /// <summary>
@@ -88,6 +96,18 @@ private :
 	void updateLife();
 
 	void updateMana();
+
+	Competence * loopChoixCapacite();
+
+	void loopChoixSlot(Competence * competence);
+
+	Competence * handleEvent_capa(std::vector<Competence*> competences);
+
+	void handleEvent_slot(Competence * competence);
+
+	void loopGameOver();
+
+	void handleEvent_GameOver();
 
 };
 

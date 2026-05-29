@@ -46,7 +46,7 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
                 if (m_competences[i] != nullptr) {
                     delete m_competences[i];
                 }
-            }
+            }   
         }
 
         // Cycle de vie du jeu
@@ -79,9 +79,8 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
             Entity::render();
         }
 
-        /*
         // Gestion des compétences
-        void checkLevelUp() {
+        bool checkLevelUp() {
             int xpRequis = m_level * 100;
             if (m_xp >= xpRequis) {
                 m_xp -= xpRequis;
@@ -92,11 +91,10 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
                         comp->levelUpCompetence(); 
                     }
                 }
-                std::vector<Competence*> options = Competence::generateRandomChoices(this);
-                this->afficherMenuChoix(options);
+                return true;
             }
+            return false;
         }
-        */
 
         /*
         void utiliserCompetenceParIndex(int index) {
@@ -157,6 +155,13 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
 
         int getMana() { return m_mana; }
         int getManaMax() { return m_mana_max; }
+
+        void setCompetence(const int i, Competence * c) {
+            m_competences[i] = c;
+        }
+        Competence * getCompetence(const int i) {
+            return m_competences[i];
+        }
 };
 
 #endif
