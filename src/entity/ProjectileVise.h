@@ -24,6 +24,7 @@ class ProjectileVise : public Projectile {
 
     void update() override {
         m_position = m_position + (calculerMouvement() * m_speed * 0.05f);
+        makeBox();
     }
 
     virtual void takeDamage(int amount) override {}

@@ -151,6 +151,8 @@ private :
 	void handleEvent_GameOver();
 
 	void gererVagues();
+
+	void handleCollisions(Hero& hero, std::vector<std::shared_ptr<Enemy>>& enemies, std::vector<std::shared_ptr<Projectile>>& projectiles);
 };
 
 #endif //_GAME_H

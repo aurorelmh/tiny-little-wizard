@@ -49,6 +49,7 @@ class Enemy : public virtual PVEntity, public virtual MoveEntity, public virtual
             m_DirectionTimer--;
             if (m_DirectionTimer <= 0) calculerDirection();
             m_position = m_position + (m_direction * m_speed * Timer::getInstance().dt());
+            makeBox();
         }
 
         void render() override {

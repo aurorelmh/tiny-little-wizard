@@ -25,6 +25,7 @@ class Projectile : public MoveEntity {
 
         void update() override {
             m_position = m_position + Vector2<float>(1.0f, 0.0f) * (m_speed * 0.01f);
+            makeBox();
         }
 };
 

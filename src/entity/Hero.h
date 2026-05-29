@@ -55,22 +55,12 @@ class Hero : public PVEntity, public MoveEntity, public AttackEntity {
                 std::cout << "GAME OVER : Le Héros n'a plus de PV !" << std::endl; return; 
                 return;
             }
-            /*
-            this->checkLevelUp();
-            */
 
             if (m_leftPressed) { this->goLeft(); }
             if (m_rightPressed) { this->goRight(); }
             if (m_upPressed) { this->goUp(); }
             if (m_downPressed) { this->goDown(); }
-
-            /*
-            if (this->searchCollision()) {
-                this->takeDamage(1);   
-                this->addScore(-10.0f);
-                std::cout << "[COLLISION] -1 PV, -10 points !" << std::endl;
-            }
-            */
+            makeBox();
         }
 
         

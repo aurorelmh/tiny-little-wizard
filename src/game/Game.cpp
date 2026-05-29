@@ -4,6 +4,15 @@
 
 #include <iostream>
 
+bool checkCollision(const std::vector<float>& boxA, const std::vector<float>& boxB) {
+	bool hit =  boxA[0] < boxB[2] && 
+		boxA[2] > boxB[0] &&  
+		boxA[1] < boxB[3] &&  
+		boxA[3] > boxB[1];  
+	if (hit) std::cout << "[COLLISION]" << std::endl;
+    return hit; 
+}
+
 Game::Game(unsigned int width, unsigned int height) : m_gameState(GameState::START) {
     initGame(width, height);
     loadGame();
@@ -156,22 +165,18 @@ void Game::handleEvent()
 				break; 
                 
 			case SDLK_RIGHT:
-				std::cout << "Right down" << ::std::endl;
 				m_hero->setRightPressed(true);
 				m_hero->setTexture(m_wizard_right);
 				break;
 			case SDLK_LEFT:
-				std::cout << "Left down" << ::std::endl;
 				m_hero->setLeftPressed(true);
 				m_hero->setTexture(m_wizard_left);
 				break;
 			case SDLK_UP:
-				std::cout << "Up down" << ::std::endl;
 				m_hero->setUpPressed(true);
 				m_hero->setTexture(m_wizard_top);
 				break;
 			case SDLK_DOWN:
-				std::cout << "Down down" << ::std::endl;
 				m_hero->setDownPressed(true);
 				break;
 			case 's' :
@@ -179,7 +184,7 @@ void Game::handleEvent()
 				break;
 			case SDLK_SPACE:
 				std::cout << "space down" << ::std::endl;
-				m_projectiles.push_back(std::make_shared<ProjectileRectiligne>(m_hero->getPosition(),Vector2<float>(10, 10), "assets/player/laser.png", "LaserHero", Entity::Camps::hero, 15));
+				m_projectiles.push_back(std::make_shared<ProjectileRectiligne>(m_hero->getPosition()+50,Vector2<float>(10, 10), "assets/player/laser.png", "LaserHero", Entity::Camps::hero, 15));
 				break;
 			case SDLK_KP_1 :
 				std::cout << "Touche [1] : Choix nouvelle compétence 1" << std::endl;
@@ -272,6 +277,7 @@ void Game::update()
 	for (auto& entity : m_entities) {
 		entity->update();
 	}
+	handleCollisions(*m_hero, m_enemies, m_projectiles);
 	if (!m_hero->isAlive())  {
         m_gameState = GameState::DEAD;
     }
@@ -609,6 +615,46 @@ void Game::gererVagues() {
                 m_waveInProgress = false; 
                 s1 = s2 = false;
             }
+        }
+    }
+}
+
+void Game::handleCollisions(Hero& hero, std::vector<std::shared_ptr<Enemy>>& enemies, std::vector<std::shared_ptr<Projectile>>& projectiles) {
+    for (auto projIt = projectiles.begin(); projIt != projectiles.end(); ) {
+        bool projectileConsumed = false;
+        auto& proj = *projIt;
+
+        if (proj->getCamp() == Entity::Camps::enemy) {
+            if (checkCollision(proj->getBox(), hero.getBox())) {
+                hero.takeDamage(proj->getDegats());
+                projectileConsumed = true;
+            }
+        }
+
+        if (!projectileConsumed && proj->getCamp() == Entity::Camps::hero) {
+            for (auto enemyIt = enemies.begin(); enemyIt != enemies.end(); ) {
+                if (checkCollision(proj->getBox(), (*enemyIt)->getBox())) {
+                    (*enemyIt)->takeDamage(proj->getDegats());
+                    projectileConsumed = true;
+
+                    if (!(*enemyIt)->isAlive()) {
+                        hero.addXp(50);
+                        hero.addScore(100);
+                        enemyIt = enemies.erase(enemyIt);
+                    } else {
+                        ++enemyIt;
+                    }
+                    break;
+                } else {
+                    ++enemyIt;
+                }
+            }
+        }
+
+        if (projectileConsumed) {
+            projIt = projectiles.erase(projIt);
+        } else {
+            ++projIt;
         }
     }
 }
