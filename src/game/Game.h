@@ -12,6 +12,7 @@
 #include "../competence/Heal.h"
 #include "../competence/Shield.h"
 #include "../config.h"
+#include <SDL2/SDL_mixer.h>
 
 /// <summary>
 /// Classe représentant la gestion du jeu
@@ -19,7 +20,11 @@
 class Game {
 
 private :
-	enum class GameState { PLAY, EXIT, DEAD };
+
+	enum class GameState { PLAY, EXIT, DEAD, CHOICE_CAPA, CHOICE_SLOT};
+
+	int m_i=0;
+
 	GameState m_gameState;			//Etat du jeu
     std::shared_ptr<Map> m_map;		//Carte du jeu
 	std::shared_ptr<Hero> m_hero;	//Personnage dans le jeu
@@ -30,7 +35,17 @@ private :
     std::shared_ptr<Texture> m_vie;
 	std::shared_ptr<Texture> m_mana;
 
+	std::shared_ptr<Texture> m_gameover;
+	std::shared_ptr<Texture> m_gameover2;
+	std::shared_ptr<Texture> m_choosecapa;
+	std::shared_ptr<Texture> m_card; 
 	std::vector<std::shared_ptr<Enemy>> m_enemies;
+
+	Mix_Music* m_music;
+
+	float m_waveChrono = 0.0f;
+	int m_currentWave = 0;
+    bool m_waveInProgress = false;
 
 public : 
     /// <summary>
@@ -61,7 +76,7 @@ private :
 	/// Charge la carte du jeu
 	/// </summary>
 	/// <param name="width">nom et chemin du fichier contenant la carte du jeu.</param>
-	void loadGame(const std::string & filename = "assets/maps/map2.txt");
+	void loadGame(const std::string & filename = "assets/maps/map.txt");
 	/// <summary>
 	/// Charge lles caractéristique du personnage.
 	/// </summary>
@@ -114,6 +129,19 @@ private :
 
 	void updateMana();
 
+	Competence * loopChoixCapacite();
+
+	void loopChoixSlot(Competence * competence);
+
+	Competence * handleEvent_capa(std::vector<Competence*> competences);
+
+	void handleEvent_slot(Competence * competence);
+
+	void loopGameOver();
+
+	void handleEvent_GameOver();
+
+	void gererVagues();
 };
 
 #endif //_GAME_H

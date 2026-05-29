@@ -19,6 +19,8 @@ class Competence {
         int m_cout;
         int m_level = 1;
         const int m_level_max = 5;
+        std::string m_icon = "assets/player/fireball.png";
+        std::string m_nameEntity ="Capa"; 
 
     public:
         Competence(Hero* user, const std::string& description, int cout);
@@ -29,9 +31,12 @@ class Competence {
 
         virtual void use(std::vector<std::shared_ptr<Projectile>>& projectileVector, std::vector<std::shared_ptr<Entity>>& entityVector) = 0;
 
-        virtual void levelUpCompetence();
-
         std::string getName() const;
+
+        std::string getFilename() { return m_icon; }
+        std::string getNameEntity() { return m_nameEntity; }
+
+        virtual void levelUpCompetence();
 
         int getCout() { return this->m_cout; }
 };
